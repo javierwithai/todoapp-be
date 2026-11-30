@@ -32,20 +32,23 @@ The timestamp is an example; the service supplies the actual UTC instant.
 
 ## Domain model
 
-Add an immutable, framework-free `User` model with:
+Add these immutable, framework-free models:
 
-- `id: Long`
-- `name: String`
-- `surname: String`
-- `creationDate: Instant`
+- `NewUser`, with the name, surname, and creation date, for a user before persistence assigns its id.
+- `User`, with:
 
-The registration use case accepts the supplied name and surname, obtains the current time from an injected `Clock`, and returns the persisted user with its assigned id. The caller cannot supply the id or creation date. Names and surnames are trimmed before validation and storage; values that are empty after trimming are rejected, and the 25-character maximum applies to the trimmed value.
+  - `id: Long`
+  - `name: String`
+  - `surname: String`
+  - `creationDate: Instant`
+
+The registration use case accepts the supplied name and surname, obtains the current time from an injected `Clock`, creates a `NewUser`, and saves it through the OUT port. The repository returns the persisted `User` with its assigned id. The caller cannot supply the id or creation date. Names and surnames are trimmed before validation and storage; values that are empty after trimming are rejected, and the 25-character maximum applies to the trimmed value.
 
 ## Ports and service
 
 - Add a `RegisterUser` IN port in `domain/services/inports`. Its input record contains the name and surname; its output is the created `User` model.
 - Add a registration service in `domain/services`. It creates the model using the injected `Clock` and saves it through the OUT port.
-- Add a user persistence OUT port in `domain/services/outports`, with an operation to save a `User`.
+- Add a user persistence OUT port in `domain/services/outports`, with an operation that accepts a `NewUser` and returns the persisted `User`.
 - Keep the persistence transaction boundary on the service.
 
 Duplicate name/surname pairs are allowed for now. Do not add a uniqueness check or unique database constraint for these fields.
