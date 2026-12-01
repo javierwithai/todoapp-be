@@ -8,7 +8,7 @@ Complete these tasks in order. Finish each layer, including its tests and qualit
 
 [x]2. Add the `TaskState`, `NewTask` and `Task` models, the `CreateTask` IN port and the `TaskPersistence` OUT port. Tests: a new task is `PENDING`, and the models reject nulls except a null completion date.
 
-[]3. Add `TaskValidator` and `InvalidTaskDetailsException`, using the shared helper. Tests: blank values; the limits (100 and 101, 1000 and 1001, counted in code points); emojis accepted; control characters, unpaired surrogates and line breaks in each field as the design says; all problems reported together.
+[x]3. Add `TaskValidator` and `InvalidTaskDetailsException`, using the shared helper. Tests: blank values; the limits (100 and 101, 1000 and 1001, counted in code points); emojis accepted; control characters, unpaired surrogates and line breaks in each field as the design says; all problems reported together.
 
 []4. Add `UserAuthorization` and `OperationNotAllowedException`. Tests: the same user is allowed, a different one is refused.
 
