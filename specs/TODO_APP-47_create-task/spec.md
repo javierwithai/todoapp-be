@@ -25,7 +25,8 @@ Allow an existing user to create a task that belongs to them.
 - The caller provides only the title and description. The app sets every other field.
 - A new task belongs to the acting user and starts in the `PENDING` state.
 - A successfully created task is saved durably and remains available after the app restarts.
-- Checks are made in this order, stopping at the first one that fails:
+- Checks are made in this order, stopping at the first one that fails. They apply to requests that can be read, with
+  title and description present:
   1. Authorization: the acting user must be the user the task is created for. Otherwise creation is refused as not
      authorized.
   2. Title and description must follow their rules. All problems are reported together.
