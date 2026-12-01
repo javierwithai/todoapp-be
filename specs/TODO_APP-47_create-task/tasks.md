@@ -4,7 +4,7 @@ Complete these tasks in order. Finish each layer, including its tests and qualit
 
 ## Domain
 
-[]1. Structural change: move the blank, length and allowed-characters checks from `UserValidator` into a package-private helper in `domain/validators`. The existing tests pass before and after, unchanged.
+[x]1. Structural change: move the blank, length and allowed-characters checks from `UserValidator` into a package-private helper in `domain/validators`. The existing tests pass before and after, unchanged.
 
 []2. Add the `TaskState`, `NewTask` and `Task` models, the `CreateTask` IN port and the `TaskPersistence` OUT port. Tests: a new task is `PENDING`, and the models reject nulls except a null completion date.
 
