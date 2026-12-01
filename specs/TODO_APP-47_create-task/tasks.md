@@ -6,7 +6,7 @@ Complete these tasks in order. Finish each layer, including its tests and qualit
 
 [x]1. Structural change: move the blank, length and allowed-characters checks from `UserValidator` into a package-private helper in `domain/validators`. The existing tests pass before and after, unchanged.
 
-[]2. Add the `TaskState`, `NewTask` and `Task` models, the `CreateTask` IN port and the `TaskPersistence` OUT port. Tests: a new task is `PENDING`, and the models reject nulls except a null completion date.
+[x]2. Add the `TaskState`, `NewTask` and `Task` models, the `CreateTask` IN port and the `TaskPersistence` OUT port. Tests: a new task is `PENDING`, and the models reject nulls except a null completion date.
 
 []3. Add `TaskValidator` and `InvalidTaskDetailsException`, using the shared helper. Tests: blank values; the limits (100 and 101, 1000 and 1001, counted in code points); emojis accepted; control characters, unpaired surrogates and line breaks in each field as the design says; all problems reported together.
 
