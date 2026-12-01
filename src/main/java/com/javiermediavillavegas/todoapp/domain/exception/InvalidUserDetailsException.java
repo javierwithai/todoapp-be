@@ -13,17 +13,24 @@ import java.util.List;
 public class InvalidUserDetailsException extends RuntimeException {
 
     private final List<Violation> violations;
+    private final int maxLength;
 
-    public InvalidUserDetailsException(List<Violation> violations) {
+    /** @param maxLength the longest value allowed, in characters: what a TOO_LONG value exceeded */
+    public InvalidUserDetailsException(List<Violation> violations, int maxLength) {
         if (violations.isEmpty()) {
             throw new IllegalArgumentException("Invalid user details need at least one violation");
         }
         super("Invalid user details: " + violations);
         this.violations = List.copyOf(violations);
+        this.maxLength = maxLength;
     }
 
     public List<Violation> violations() {
         return violations;
+    }
+
+    public int maxLength() {
+        return maxLength;
     }
 
     /** One problem with one of the user's details. */

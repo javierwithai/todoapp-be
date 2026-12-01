@@ -52,7 +52,9 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
     /** Values that break the domain's rules about a user: one violation per problem, in the domain's order. */
     @ExceptionHandler(InvalidUserDetailsException.class)
     ProblemDetail invalidUserDetails(InvalidUserDetailsException exception) {
-        return validationProblem(exception.violations().stream().map(ApiExceptionHandler::fieldViolation).toList());
+        return validationProblem(exception.violations().stream()
+                .map(violation -> fieldViolation(violation, exception.maxLength()))
+                .toList());
     }
 
     /**
@@ -110,12 +112,13 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
         return validationFailure(exception, headers, request, unreadableBodyViolation(exception));
     }
 
-    private static FieldViolation fieldViolation(InvalidUserDetailsException.Violation violation) {
+    private static FieldViolation fieldViolation(InvalidUserDetailsException.Violation violation, int maxLength) {
         // The property's name is the field's name as the client sends it.
         String field = violation.property().name().toLowerCase(Locale.ROOT);
         return switch (violation.reason()) {
             case BLANK -> new FieldViolation(field, FieldViolation.Code.REQUIRED, "Must not be blank.");
-            case TOO_LONG -> new FieldViolation(field, FieldViolation.Code.TOO_LONG, "Is too long.");
+            case TOO_LONG -> new FieldViolation(
+                    field, FieldViolation.Code.TOO_LONG, "Must be at most " + maxLength + " characters.");
             case INVALID_CHARACTERS -> new FieldViolation(
                     field, FieldViolation.Code.INVALID, "Has characters that are not allowed.");
         };

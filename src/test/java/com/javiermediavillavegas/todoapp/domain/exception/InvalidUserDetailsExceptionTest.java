@@ -16,17 +16,18 @@ class InvalidUserDetailsExceptionTest {
     void rejectsAnEmptyListOfViolations() {
         List<Violation> noViolations = List.of();
 
-        assertThatThrownBy(() -> new InvalidUserDetailsException(noViolations))
+        assertThatThrownBy(() -> new InvalidUserDetailsException(noViolations, 25))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessage("Invalid user details need at least one violation");
     }
 
     @Test
-    void keepsTheViolationsItWasGiven() {
+    void keepsTheViolationsAndTheLimitItWasGiven() {
         Violation blankName = new Violation(NAME, BLANK);
 
-        InvalidUserDetailsException exception = new InvalidUserDetailsException(List.of(blankName));
+        InvalidUserDetailsException exception = new InvalidUserDetailsException(List.of(blankName), 25);
 
         assertThat(exception.violations()).containsExactly(blankName);
+        assertThat(exception.maxLength()).isEqualTo(25);
     }
 }

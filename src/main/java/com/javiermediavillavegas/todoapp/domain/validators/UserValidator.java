@@ -34,7 +34,7 @@ public final class UserValidator {
         check(Property.NAME, name, violations);
         check(Property.SURNAME, surname, violations);
         if (!violations.isEmpty()) {
-            throw new InvalidUserDetailsException(violations);
+            throw new InvalidUserDetailsException(violations, MAX_LENGTH);
         }
     }
 

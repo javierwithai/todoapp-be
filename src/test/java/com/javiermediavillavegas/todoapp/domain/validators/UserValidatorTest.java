@@ -56,6 +56,13 @@ class UserValidatorTest {
     }
 
     @Test
+    void tellsTheLimitATooLongValueExceeded() {
+        InvalidUserDetailsException exception = invalid(TWENTY_SIX_LETTERS, "Lovelace");
+
+        assertThat(exception.maxLength()).isEqualTo(25);
+    }
+
+    @Test
     void countsALetterOutsideTheBasicPlaneAsOneCharacter() {
         // 25 copies of U+20000, a CJK letter written with two UTF-16 units: 25 characters, String.length() 50.
         String twentyFiveRareLetters = "𠀀".repeat(25);

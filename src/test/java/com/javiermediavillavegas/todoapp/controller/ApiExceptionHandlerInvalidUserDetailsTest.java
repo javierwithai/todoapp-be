@@ -40,7 +40,7 @@ class ApiExceptionHandlerInvalidUserDetailsTest {
         ProblemDetail problem = handle(new Violation(SURNAME, TOO_LONG));
 
         assertThat(errors(problem)).containsExactly(
-                new FieldViolation("surname", FieldViolation.Code.TOO_LONG, "Is too long."));
+                new FieldViolation("surname", FieldViolation.Code.TOO_LONG, "Must be at most 10 characters."));
     }
 
     @Test
@@ -57,7 +57,7 @@ class ApiExceptionHandlerInvalidUserDetailsTest {
 
         assertThat(errors(problem)).containsExactly(
                 new FieldViolation("name", FieldViolation.Code.REQUIRED, "Must not be blank."),
-                new FieldViolation("surname", FieldViolation.Code.TOO_LONG, "Is too long."));
+                new FieldViolation("surname", FieldViolation.Code.TOO_LONG, "Must be at most 10 characters."));
     }
 
     @Test
@@ -69,7 +69,7 @@ class ApiExceptionHandlerInvalidUserDetailsTest {
     }
 
     private ProblemDetail handle(Violation... violations) {
-        return handler.invalidUserDetails(new InvalidUserDetailsException(List.of(violations)));
+        return handler.invalidUserDetails(new InvalidUserDetailsException(List.of(violations), 10));
     }
 
     // ProblemDetail keeps its extra properties in an untyped map; "errors" holds the List<FieldViolation> the handler

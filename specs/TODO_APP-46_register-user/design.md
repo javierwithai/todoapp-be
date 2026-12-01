@@ -64,8 +64,8 @@ Validation is split as `docs/ARCHITECTURE.md` requires: the controller only chec
   - containing anything other than letters (of any language, accented letters included), spaces, hyphens, apostrophes
     (' or ’) and periods, e.g. an emoji or a digit: reason `INVALID_CHARACTERS`.
   - A value can have two problems (too long and invalid characters): both are reported. A blank value is only `BLANK`.
-- `UserValidator` checks both values and throws one `InvalidUserDetailsException` listing every problem, in domain terms (which property, which reason), with no HTTP data. A blank name and a too-long surname give two violations in one response.
-- The controller advice maps `InvalidUserDetailsException` to `400 VALIDATION_FAILED`, one violation per problem: `BLANK` becomes the code `REQUIRED`, `TOO_LONG` becomes the code `TOO_LONG` (a new value of `FieldViolation.Code`), and `INVALID_CHARACTERS` becomes the existing code `INVALID`. The field is the property's name as the client sent it (`name`, `surname`).
+- `UserValidator` checks both values and throws one `InvalidUserDetailsException` listing every problem, in domain terms (which property, which reason) and carrying the maximum length, with no HTTP data. A blank name and a too-long surname give two violations in one response.
+- The controller advice maps `InvalidUserDetailsException` to `400 VALIDATION_FAILED`, one violation per problem: `BLANK` becomes the code `REQUIRED`, `TOO_LONG` becomes the code `TOO_LONG` (a new value of `FieldViolation.Code`), and `INVALID_CHARACTERS` becomes the existing code `INVALID`. The field is the property's name as the client sent it (`name`, `surname`). The `TOO_LONG` message states the limit the exception carries. The problem's detail counts invalid fields, not violations.
 
 ## Controller and adapters
 
