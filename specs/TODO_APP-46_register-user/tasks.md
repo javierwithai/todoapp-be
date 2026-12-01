@@ -26,7 +26,7 @@ Complete these tasks in order. Finish each layer, including its tests and qualit
 
 [x]9. Add the registration response DTO, the controller adapter, and the `POST /v1/users` controller, documented with OpenAPI annotations (the endpoint and all its responses), and its `@WebMvcTest` tests. Return `201 Created`, the response body, and a `Location` header. Do not require `Requesting-User-Id` for registration. Tests: successful registration, missing fields, domain validation failures, and no requesting-user header required.
 
-[]10. Run the normal tests and the SonarQube and JaCoCo analysis: `./mvnw test jacoco:report sonar:sonar`. Resolve failures and warnings before proceeding.
+[x]10. Run the normal tests and the SonarQube and JaCoCo analysis: `./mvnw test jacoco:report sonar:sonar`. Resolve failures and warnings before proceeding.
 
 ## End-to-end
 
