@@ -41,6 +41,8 @@ public class InvalidUserDetailsException extends RuntimeException {
         /** Empty, or only whitespace. */
         BLANK,
         /** Longer than allowed. */
-        TOO_LONG
+        TOO_LONG,
+        /** Contains a character that is not allowed, e.g. an emoji or a digit. */
+        INVALID_CHARACTERS
     }
 }
