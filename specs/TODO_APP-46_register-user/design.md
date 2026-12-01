@@ -1,4 +1,4 @@
-# Register a user — design proposal
+# Register a user â design proposal
 
 ## Overview
 
@@ -61,8 +61,11 @@ Validation is split as `docs/ARCHITECTURE.md` requires: the controller only chec
 - Domain: `UserValidator` in `domain/validators` holds the rules about a user's values. `RegisterUserService` calls it with the trimmed name and surname before creating the `NewUser`:
   - empty after trimming: reason `BLANK`;
   - longer than 25 characters after trimming: reason `TOO_LONG`.
+  - containing anything other than letters (of any language, accented letters included), spaces, hyphens, apostrophes
+    (' or ’) and periods, e.g. an emoji or a digit: reason `INVALID_CHARACTERS`.
+  - A value can have two problems (too long and invalid characters): both are reported. A blank value is only `BLANK`.
 - `UserValidator` checks both values and throws one `InvalidUserDetailsException` listing every problem, in domain terms (which property, which reason), with no HTTP data. A blank name and a too-long surname give two violations in one response.
-- The controller advice maps `InvalidUserDetailsException` to `400 VALIDATION_FAILED`, one violation per problem: `BLANK` becomes the code `REQUIRED` and `TOO_LONG` becomes the code `TOO_LONG`, a new value of `FieldViolation.Code`. The field is the property's name as the client sent it (`name`, `surname`).
+- The controller advice maps `InvalidUserDetailsException` to `400 VALIDATION_FAILED`, one violation per problem: `BLANK` becomes the code `REQUIRED`, `TOO_LONG` becomes the code `TOO_LONG` (a new value of `FieldViolation.Code`), and `INVALID_CHARACTERS` becomes the existing code `INVALID`. The field is the property's name as the client sent it (`name`, `surname`).
 
 ## Controller and adapters
 
@@ -83,13 +86,13 @@ Validation is split as `docs/ARCHITECTURE.md` requires: the controller only chec
 ## Errors
 
 - Missing or malformed request fields: `400 VALIDATION_FAILED`, with violations for the affected fields.
-- A name or surname that is empty after trimming (`REQUIRED`) or longer than 25 characters after trimming (`TOO_LONG`): `400 VALIDATION_FAILED`, with one violation per problem, all reported together. `UserValidator` throws an `InvalidUserDetailsException` without HTTP-specific data, and the controller advice maps it to the existing validation response format (see Validation).
+- A name or surname that is empty after trimming (`REQUIRED`) or longer than 25 characters after trimming (`TOO_LONG`), or containing anything other than letters, spaces, hyphens, apostrophes and periods (`INVALID`): `400 VALIDATION_FAILED`, with one violation per problem, all reported together. `UserValidator` throws an `InvalidUserDetailsException` without HTTP-specific data, and the controller advice maps it to the existing validation response format (see Validation).
 - Unexpected persistence failures use the existing unexpected-error handling and are not reported as duplicate users.
 
 ## Resolved decisions and compatibility note
 
 1. Registration does not require `Requesting-User-Id` or an existing local user. The API-wide authorization guidance describes that header as required, so registration is an explicit exception that should be reflected in the endpoint's controller and OpenAPI documentation. Authentication remains outside this service.
-2. The service trims name and surname; `UserValidator` rejects values that are empty after trimming (`REQUIRED`) and applies the 25-character maximum after trimming (`TOO_LONG`).
+2. The service trims name and surname; `UserValidator` rejects values that are empty after trimming (`REQUIRED`) and applies the 25-character maximum after trimming (`TOO_LONG`); names may only contain letters (any language), spaces, hyphens, apostrophes and periods (`INVALID`): no emojis, digits or other symbols.
 3. The user timestamp is named `creationDate` in the model and API response, and is represented as an ISO-8601 UTC instant.
 ## Scope
 
