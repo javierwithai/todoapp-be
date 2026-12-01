@@ -8,12 +8,14 @@ import com.javiermediavillavegas.todoapp.domain.validators.UserValidator;
 import java.time.Clock;
 import java.time.Instant;
 import java.util.Objects;
+import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 /**
  * Registers a user: trims the name and surname, validates them (UserValidator), and saves the new user with its
  * creation time. The transaction boundary is here (ARCHITECTURE.md, SERVICES).
  */
+@Service
 @Transactional
 public class RegisterUserService implements RegisterUser {
 

@@ -14,7 +14,7 @@ Complete these tasks in order. Finish each layer, including its tests and qualit
 
 ## Repository
 
-[]5. Add the user JPA entity, the Spring Data repository, the repository that implements `UserPersistence`, its adapter mapping between the entity and the `NewUser`/`User` models, and the Flyway migration, and annotate `RegisterUserService` with `@Service`, with their TestContainers tests against MySQL. Persist the normalized name and surname values received from the domain and the UTC creation instant; allow duplicate name/surname pairs and let MySQL assign ids. Tests: saving and reading back a user, generated ids, timestamp mapping, a name and surname of exactly 25 characters (the columns' limit), and saving multiple users with the same name and surname.
+[x]5. Add the user JPA entity, the Spring Data repository, the repository that implements `UserPersistence`, its adapter mapping between the entity and the `NewUser`/`User` models, and the Flyway migration, and annotate `RegisterUserService` with `@Service`, with their TestContainers tests against MySQL. Persist the normalized name and surname values received from the domain and the UTC creation instant; allow duplicate name/surname pairs and let MySQL assign ids. Tests: saving and reading back a user, generated ids, timestamp mapping, a name and surname of exactly 25 characters (the columns' limit), and saving multiple users with the same name and surname.
 
 []6. Run the normal tests and the SonarQube and JaCoCo analysis: `./mvnw test jacoco:report sonar:sonar`. Resolve failures and warnings before proceeding.
 
