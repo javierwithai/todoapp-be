@@ -14,7 +14,7 @@ Complete these tasks in order. Finish each layer, including its tests and qualit
 
 [x]5. Add `UserPersistence.exists` with its implementation in `UserRepository` (in this task so the build keeps compiling), the `EnsureUserExists` IN port, `EnsureUserExistsService` (`@Service`) and `UserNotFoundException`. Tests: the service with the OUT port mocked; the repository against MySQL (no users, the user exists, only other users exist).
 
-[]6. Add `CreateTaskService`, as a plain class until `TaskPersistence` has an implementation. Tests (dependencies mocked, fixed clock): the order of the checks, nothing saved after a refusal, trimming, the creation date from the clock, and the saved task returned.
+[x]6. Add `CreateTaskService`, as a plain class until `TaskPersistence` has an implementation. Tests (dependencies mocked, fixed clock): the order of the checks, nothing saved after a refusal, trimming, the creation date from the clock, and the saved task returned.
 
 []7. Run the normal tests and the SonarQube and JaCoCo analysis for this layer: `./mvnw test jacoco:report sonar:sonar`. Resolve failures and warnings before proceeding.
 
