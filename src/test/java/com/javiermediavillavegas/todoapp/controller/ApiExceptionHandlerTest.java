@@ -23,7 +23,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  *
  * <p>"type" is absent, which RFC 9457 defines as "about:blank"; Spring leaves it out, for its own errors too.
  */
-@WebMvcTest
+@WebMvcTest(ApiExceptionHandlerTest.ThrowingController.class)
 @Import(ApiExceptionHandlerTest.ThrowingController.class)
 class ApiExceptionHandlerTest {
 

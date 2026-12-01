@@ -2,6 +2,8 @@ package com.javiermediavillavegas.todoapp.controller;
 
 import com.javiermediavillavegas.todoapp.controller.validator.FieldViolation;
 import com.javiermediavillavegas.todoapp.controller.validator.ValidationException;
+import com.javiermediavillavegas.todoapp.domain.exception.InvalidUserDetailsException;
+import java.util.Locale;
 import java.util.List;
 import java.util.Optional;
 import jakarta.servlet.http.HttpServletRequest;
@@ -45,6 +47,14 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
     @ExceptionHandler(ValidationException.class)
     ProblemDetail validationFailed(ValidationException exception) {
         return validationProblem(exception.violations());
+    }
+
+    /** Values that break the domain's rules about a user: one violation per problem, in the domain's order. */
+    @ExceptionHandler(InvalidUserDetailsException.class)
+    ProblemDetail invalidUserDetails(InvalidUserDetailsException exception) {
+        return validationProblem(exception.violations().stream()
+                .map(violation -> fieldViolation(violation, exception.maxLength()))
+                .toList());
     }
 
     /**
@@ -100,6 +110,18 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
             HttpMessageNotReadableException exception, HttpHeaders headers, HttpStatusCode status,
             WebRequest request) {
         return validationFailure(exception, headers, request, unreadableBodyViolation(exception));
+    }
+
+    private static FieldViolation fieldViolation(InvalidUserDetailsException.Violation violation, int maxLength) {
+        // The property's name is the field's name as the client sends it.
+        String field = violation.property().name().toLowerCase(Locale.ROOT);
+        return switch (violation.reason()) {
+            case BLANK -> new FieldViolation(field, FieldViolation.Code.REQUIRED, "Must not be blank.");
+            case TOO_LONG -> new FieldViolation(
+                    field, FieldViolation.Code.TOO_LONG, "Must be at most " + maxLength + " characters.");
+            case INVALID_CHARACTERS -> new FieldViolation(
+                    field, FieldViolation.Code.INVALID, "Has characters that are not allowed.");
+        };
     }
 
     private static FieldViolation unreadableBodyViolation(HttpMessageNotReadableException exception) {
@@ -158,7 +180,8 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
     }
 
     private static ProblemDetail validationProblem(List<FieldViolation> violations) {
-        int count = violations.size();
+        // A field can have several violations, and it is still one invalid field.
+        long count = violations.stream().map(FieldViolation::field).distinct().count();
         ProblemDetail problem = problem(ProblemCode.VALIDATION_FAILED,
                 "The request has " + count + " invalid " + (count == 1 ? "field." : "fields."));
         problem.setProperty("errors", violations);
