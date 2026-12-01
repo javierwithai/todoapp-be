@@ -10,7 +10,7 @@ Complete these tasks in order. Finish each layer, including its tests and qualit
 
 [x]3. Implement `RegisterUserService` and its unit tests, as a plain class for now: it becomes a bean (`@Service`) in task 5, once `UserPersistence` has an implementation, so the Spring context can still start. The service trims the name and surname, validates the trimmed values with `UserValidator`, creates the `NewUser` with the trimmed values and the injected `Clock`, and saves it through the OUT port. Tests (OUT port mocked, fixed clock): name and surname are trimmed; an invalid value stops the registration before anything is saved; the creation time comes from the clock; the `User` returned by the OUT port is returned by the IN port. Cover the domain's meaningful branches.
 
-[]4. Run the normal tests and the SonarQube and JaCoCo analysis for this layer: `./mvnw test jacoco:report sonar:sonar`. Resolve failures and warnings before proceeding.
+[x]4. Run the normal tests and the SonarQube and JaCoCo analysis for this layer: `./mvnw test jacoco:report sonar:sonar`. Resolve failures and warnings before proceeding.
 
 ## Repository
 
