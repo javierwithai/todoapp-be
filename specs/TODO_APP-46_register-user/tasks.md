@@ -22,7 +22,7 @@ Complete these tasks in order. Finish each layer, including its tests and qualit
 
 [x]7. Add the registration request DTO (`RegisterUserRequest`, needed by the validator), the request's validator and its unit tests. It only checks that `name` and `surname` are present (`REQUIRED`); it does not trim, normalize or judge the values.
 
-[]8. Add `FieldViolation.Code.TOO_LONG` and map `InvalidUserDetailsException` to `400 VALIDATION_FAILED` in the advice, one violation per problem (`BLANK` becomes `REQUIRED`, `TOO_LONG` becomes `TOO_LONG`, `INVALID_CHARACTERS` becomes `INVALID`), with a unit test calling the handler directly (as in `ApiExceptionHandlerFallbacksTest`).
+[x]8. Add `FieldViolation.Code.TOO_LONG` and map `InvalidUserDetailsException` to `400 VALIDATION_FAILED` in the advice, one violation per problem (`BLANK` becomes `REQUIRED`, `TOO_LONG` becomes `TOO_LONG`, `INVALID_CHARACTERS` becomes `INVALID`), with a unit test calling the handler directly (as in `ApiExceptionHandlerFallbacksTest`).
 
 []9. Add the registration response DTO, the controller adapter, and the `POST /v1/users` controller, documented with OpenAPI annotations (the endpoint and all its responses), and its `@WebMvcTest` tests. Return `201 Created`, the response body, and a `Location` header. Do not require `Requesting-User-Id` for registration. Tests: successful registration, missing fields, domain validation failures, and no requesting-user header required.
 

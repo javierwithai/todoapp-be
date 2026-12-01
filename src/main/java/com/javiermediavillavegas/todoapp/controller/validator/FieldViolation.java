@@ -13,6 +13,8 @@ public record FieldViolation(String field, Code code, String message) {
     public enum Code {
         REQUIRED,
         INVALID,
+        /** The value is longer than allowed. */
+        TOO_LONG,
         /** The value could not even be read, e.g. a request body that is not valid JSON. */
         MALFORMED
     }
