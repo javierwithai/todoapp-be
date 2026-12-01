@@ -12,7 +12,7 @@ Complete these tasks in order. Finish each layer, including its tests and qualit
 
 [x]4. Add `UserAuthorization` and `OperationNotAllowedException`. Tests: the same user is allowed, a different one is refused.
 
-[]5. Add `UserPersistence.exists` with its implementation in `UserRepository` (in this task so the build keeps compiling), the `EnsureUserExists` IN port, `EnsureUserExistsService` (`@Service`) and `UserNotFoundException`. Tests: the service with the OUT port mocked; the repository against MySQL (no users, the user exists, only other users exist).
+[x]5. Add `UserPersistence.exists` with its implementation in `UserRepository` (in this task so the build keeps compiling), the `EnsureUserExists` IN port, `EnsureUserExistsService` (`@Service`) and `UserNotFoundException`. Tests: the service with the OUT port mocked; the repository against MySQL (no users, the user exists, only other users exist).
 
 []6. Add `CreateTaskService`, as a plain class until `TaskPersistence` has an implementation. Tests (dependencies mocked, fixed clock): the order of the checks, nothing saved after a refusal, trimming, the creation date from the clock, and the saved task returned.
 
