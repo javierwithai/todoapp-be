@@ -177,7 +177,8 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
     }
 
     private static ProblemDetail validationProblem(List<FieldViolation> violations) {
-        int count = violations.size();
+        // A field can have several violations, and it is still one invalid field.
+        long count = violations.stream().map(FieldViolation::field).distinct().count();
         ProblemDetail problem = problem(ProblemCode.VALIDATION_FAILED,
                 "The request has " + count + " invalid " + (count == 1 ? "field." : "fields."));
         problem.setProperty("errors", violations);

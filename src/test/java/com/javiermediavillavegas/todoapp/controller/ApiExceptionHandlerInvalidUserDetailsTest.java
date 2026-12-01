@@ -60,6 +60,14 @@ class ApiExceptionHandlerInvalidUserDetailsTest {
                 new FieldViolation("surname", FieldViolation.Code.TOO_LONG, "Is too long."));
     }
 
+    @Test
+    void countsAFieldWithTwoProblemsOnceInTheDetail() {
+        ProblemDetail problem = handle(new Violation(NAME, INVALID_CHARACTERS), new Violation(NAME, TOO_LONG));
+
+        assertThat(problem.getDetail()).isEqualTo("The request has 1 invalid field.");
+        assertThat(errors(problem)).hasSize(2);
+    }
+
     private ProblemDetail handle(Violation... violations) {
         return handler.invalidUserDetails(new InvalidUserDetailsException(List.of(violations)));
     }
