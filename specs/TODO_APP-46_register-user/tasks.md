@@ -32,4 +32,4 @@ Complete these tasks in order. Finish each layer, including its tests and qualit
 
 [x]11. Add an end-to-end test that registers a user through HTTP and verifies the successful response and persisted user. Include the important validation failure and duplicate-name success cases. Keep the test independent using the established end-to-end cleanup.
 
-[]12. Run the complete build, including end-to-end tests: `./mvnw verify`. Confirm the SonarQube quality gate passes and update the ticket documentation if implementation decisions changed.
+[x]12. Run the complete build, including end-to-end tests: `./mvnw verify`. Confirm the SonarQube quality gate passes and update the ticket documentation if implementation decisions changed.

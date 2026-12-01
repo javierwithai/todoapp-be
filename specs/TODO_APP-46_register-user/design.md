@@ -17,7 +17,7 @@ Request body:
 }
 ```
 
-On success, return `201 Created`, a `Location` header pointing to `/v1/users/{userId}`, and:
+On success, return `201 Created`, a `Location` header pointing to `/v1/users/{userId}` (a path including the context path, with no scheme or host, so it stays right behind the gateway), and:
 
 ```json
 {
@@ -81,7 +81,8 @@ Validation is split as `docs/ARCHITECTURE.md` requires: the controller only chec
 - Add a user repository in its own `repository` subpackage. The repository implements the OUT port; its adapter maps between the JPA entity and the `NewUser`/`User` models.
 - Keep the JPA entity inside that repository. Persist the name, surname, and creation timestamp; let MySQL assign the id.
 - Add a Flyway migration with non-null name and surname columns of length 25 and a non-null creation timestamp.
-- Map the timestamp to and from `Instant`; configure/use UTC consistently for persistence.
+- Map the timestamp to and from `Instant`; configure/use UTC consistently for persistence (`hibernate.jdbc.time_zone=UTC`).
+- The repository's adapter truncates the timestamp to microseconds, the column's precision, so the user returned right after saving equals the one read back later.
 
 ## Errors
 
