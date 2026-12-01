@@ -10,7 +10,7 @@ Complete these tasks in order. Finish each layer, including its tests and qualit
 
 [x]3. Add `TaskValidator` and `InvalidTaskDetailsException`, using the shared helper. Tests: blank values; the limits (100 and 101, 1000 and 1001, counted in code points); emojis accepted; control characters, unpaired surrogates and line breaks in each field as the design says; all problems reported together.
 
-[]4. Add `UserAuthorization` and `OperationNotAllowedException`. Tests: the same user is allowed, a different one is refused.
+[x]4. Add `UserAuthorization` and `OperationNotAllowedException`. Tests: the same user is allowed, a different one is refused.
 
 []5. Add `UserPersistence.exists` with its implementation in `UserRepository` (in this task so the build keeps compiling), the `EnsureUserExists` IN port, `EnsureUserExistsService` (`@Service`) and `UserNotFoundException`. Tests: the service with the OUT port mocked; the repository against MySQL (no users, the user exists, only other users exist).
 
