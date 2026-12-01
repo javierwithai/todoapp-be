@@ -24,7 +24,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  * answered (ARCHITECTURE.md, ERRORS): always 400 VALIDATION_FAILED, like our validators' errors. A test-only
  * controller declares typed parameters and a typed body, the way real controllers do.
  */
-@WebMvcTest
+@WebMvcTest(RequestContentErrorsTest.TypedController.class)
 @Import(RequestContentErrorsTest.TypedController.class)
 class RequestContentErrorsTest {
 
