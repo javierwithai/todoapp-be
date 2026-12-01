@@ -6,7 +6,7 @@ Complete these tasks in order. Finish each layer, including its tests and qualit
 
 [x]1. Add the framework-free `NewUser` and `User` models (null checks only, no validation logic), the `RegisterUser` IN port and the `UserPersistence` OUT port.
 
-[]2. Add `UserValidator` in `domain/validators`, with the package's `package-info.java`. It checks the trimmed name and surname: the reason `BLANK` for a value that is empty after trimming, `TOO_LONG` for one longer than 25 characters. It checks both values and throws one `InvalidUserDetailsException` listing every problem, in domain terms.
+[x]2. Add `UserValidator` in `domain/validators`, with the package's `package-info.java`. It checks the trimmed name and surname: the reason `BLANK` for a value that is empty after trimming, `TOO_LONG` for one longer than 25 characters. It checks both values and throws one `InvalidUserDetailsException` listing every problem, in domain terms.
 
 []3. Implement `RegisterUserService`: trim the name and surname, validate the trimmed values with `UserValidator`, create the `NewUser` with the trimmed values and the injected `Clock`, and save it through the OUT port.
 
