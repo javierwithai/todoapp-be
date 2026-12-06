@@ -24,7 +24,7 @@ Complete these tasks in order. Finish each layer, including its tests and qualit
 
 [x]9. Add `spring.datasource.connection-fetch=lazy`, with a test that a task creation refused by authorization or validation takes no database connection.
 
-[]10. Run the normal tests and the SonarQube and JaCoCo analysis: `./mvnw test jacoco:report sonar:sonar`. Resolve failures and warnings before proceeding.
+[x]10. Run the normal tests and the SonarQube and JaCoCo analysis: `./mvnw test jacoco:report sonar:sonar`. Resolve failures and warnings before proceeding.
 
 ## Controller
 
