@@ -116,12 +116,25 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
         // The property's name is the field's name as the client sends it.
         String field = violation.property().name().toLowerCase(Locale.ROOT);
         return switch (violation.reason()) {
-            case BLANK -> new FieldViolation(field, FieldViolation.Code.REQUIRED, "Must not be blank.");
-            case TOO_LONG -> new FieldViolation(
-                    field, FieldViolation.Code.TOO_LONG, "Must be at most " + maxLength + " characters.");
-            case INVALID_CHARACTERS -> new FieldViolation(
-                    field, FieldViolation.Code.INVALID, "Has characters that are not allowed.");
+            case BLANK -> blank(field);
+            case TOO_LONG -> tooLong(field, maxLength);
+            case INVALID_CHARACTERS -> invalidCharacters(field);
         };
+    }
+
+    // The violations of a value that breaks the domain's rules about its text, whatever model it belongs to.
+
+    private static FieldViolation blank(String field) {
+        return new FieldViolation(field, FieldViolation.Code.REQUIRED, "Must not be blank.");
+    }
+
+    private static FieldViolation tooLong(String field, int maxLength) {
+        return new FieldViolation(
+                field, FieldViolation.Code.TOO_LONG, "Must be at most " + maxLength + " characters.");
+    }
+
+    private static FieldViolation invalidCharacters(String field) {
+        return new FieldViolation(field, FieldViolation.Code.INVALID, "Has characters that are not allowed.");
     }
 
     private static FieldViolation unreadableBodyViolation(HttpMessageNotReadableException exception) {
