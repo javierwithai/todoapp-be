@@ -28,7 +28,7 @@ Complete these tasks in order. Finish each layer, including its tests and qualit
 
 ## Controller
 
-[]11. Add `CreateTaskRequest`, its validator and its unit tests. It only checks that `title` and `description` are present, and reports both together.
+[x]11. Add `CreateTaskRequest`, its validator and its unit tests. It only checks that `title` and `description` are present, and reports both together.
 
 []12. In the advice, first as a structural change, extract the methods that build the violations. Then add the `OPERATION_NOT_ALLOWED` and `USER_NOT_FOUND` codes and the handlers for the three new exceptions, with their tests.
 
