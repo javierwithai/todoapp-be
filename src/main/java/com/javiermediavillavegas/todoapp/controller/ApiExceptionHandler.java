@@ -2,7 +2,10 @@ package com.javiermediavillavegas.todoapp.controller;
 
 import com.javiermediavillavegas.todoapp.controller.validator.FieldViolation;
 import com.javiermediavillavegas.todoapp.controller.validator.ValidationException;
+import com.javiermediavillavegas.todoapp.domain.exception.InvalidTaskDetailsException;
 import com.javiermediavillavegas.todoapp.domain.exception.InvalidUserDetailsException;
+import com.javiermediavillavegas.todoapp.domain.exception.OperationNotAllowedException;
+import com.javiermediavillavegas.todoapp.domain.exception.UserNotFoundException;
 import java.util.Locale;
 import java.util.List;
 import java.util.Optional;
@@ -55,6 +58,25 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
         return validationProblem(exception.violations().stream()
                 .map(violation -> fieldViolation(violation, exception.maxLength()))
                 .toList());
+    }
+
+    /** Values that break the domain's rules about a task: one violation per problem, in the domain's order. */
+    @ExceptionHandler(InvalidTaskDetailsException.class)
+    ProblemDetail invalidTaskDetails(InvalidTaskDetailsException exception) {
+        return validationProblem(exception.violations().stream()
+                .map(violation -> fieldViolation(violation, exception.maxLength(violation.property())))
+                .toList());
+    }
+
+    @ExceptionHandler(OperationNotAllowedException.class)
+    ProblemDetail operationNotAllowed(OperationNotAllowedException exception) {
+        return problem(ProblemCode.OPERATION_NOT_ALLOWED, "User " + exception.requestingUserId()
+                + " is not allowed to perform this operation for user " + exception.userId() + ".");
+    }
+
+    @ExceptionHandler(UserNotFoundException.class)
+    ProblemDetail userNotFound(UserNotFoundException exception) {
+        return problem(ProblemCode.USER_NOT_FOUND, "User " + exception.userId() + " does not exist.");
     }
 
     /**
@@ -135,6 +157,16 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
 
     private static FieldViolation invalidCharacters(String field) {
         return new FieldViolation(field, FieldViolation.Code.INVALID, "Has characters that are not allowed.");
+    }
+
+    private static FieldViolation fieldViolation(InvalidTaskDetailsException.Violation violation, int maxLength) {
+        // The property's name is the field's name as the client sends it.
+        String field = violation.property().name().toLowerCase(Locale.ROOT);
+        return switch (violation.reason()) {
+            case BLANK -> blank(field);
+            case TOO_LONG -> tooLong(field, maxLength);
+            case INVALID_CHARACTERS -> invalidCharacters(field);
+        };
     }
 
     private static FieldViolation unreadableBodyViolation(HttpMessageNotReadableException exception) {
