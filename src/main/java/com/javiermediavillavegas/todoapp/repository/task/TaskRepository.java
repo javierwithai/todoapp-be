@@ -32,7 +32,6 @@ public class TaskRepository implements TaskPersistence {
 
     @Override
     public List<Task> findByUserId(Long userId) {
-        // TODO(2026-12-06, Javier) TODO_APP-49: implemented in Repositories
-        throw new UnsupportedOperationException();
+        return tasks.findByUserIdOrderByCreationDateAscIdAsc(userId).stream().map(adapter::toModel).toList();
     }
 }

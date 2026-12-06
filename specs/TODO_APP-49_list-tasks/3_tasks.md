@@ -8,11 +8,11 @@ Complete these tasks in order. Finish each layer, including its tests and qualit
 
 [x]2. Add `ListTasksService` (`@Service`, `@Transactional(readOnly = true)`). Tests: the user gets their tasks with one lookup and no user check; no tasks for an existing user gives an empty list; no tasks for a missing user gives `UserNotFoundException`; an acting user who is not the same is refused before anything is looked up.
 
-[]3. Run the normal tests and the SonarQube and JaCoCo analysis: `./mvnw test jacoco:report sonar:sonar`. Resolve failures and warnings before proceeding.
+[x]3. Run the normal tests and the SonarQube and JaCoCo analysis: `./mvnw test jacoco:report sonar:sonar`. Resolve failures and warnings before proceeding.
 
 ## Repository
 
-[]4. Implement `TaskRepository.findByUserId` with the derived query `findByUserIdOrderByCreationDateAscId`, replacing the placeholder and removing its test. MySQL tests in a new class: no tasks at all, only other users' tasks, tasks of the user in any state oldest first without other users' tasks, and two tasks with the same creation date ordered by id.
+[x]4. Implement `TaskRepository.findByUserId` with the derived query `findByUserIdOrderByCreationDateAscIdAsc`, replacing the placeholder and removing its test. MySQL tests in a new class: no tasks at all, only other users' tasks, tasks of the user in any state oldest first without other users' tasks, and two tasks with the same creation date ordered by id.
 
 []5. Run the normal tests and the SonarQube and JaCoCo analysis: `./mvnw test jacoco:report sonar:sonar`. Resolve failures and warnings before proceeding.
 

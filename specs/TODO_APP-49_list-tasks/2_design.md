@@ -46,7 +46,7 @@ No new exception, handler or `ProblemCode` is needed. Authorization runs first, 
 
 - `TaskController` gets the `GET` method, documented with all its responses. It returns `List<TaskResponse>`, mapped
   with the existing `TaskAdapter`. A new `ListTasksAdapter` builds the input.
-- `TaskJpaRepository` gets the derived query `findByUserIdOrderByCreationDateAscId(Long userId)`.
+- `TaskJpaRepository` gets the derived query `findByUserIdOrderByCreationDateAscIdAsc(Long userId)`.
   `TaskRepository.findByUserId` maps its result with the existing `TaskEntityAdapter`.
 - No migration and no new index: the foreign key `fk_tasks_user` already indexes `user_id`.
 
