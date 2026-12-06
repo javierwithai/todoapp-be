@@ -20,7 +20,7 @@ Complete these tasks in order. Finish each layer, including its tests and qualit
 
 ## Repository
 
-[]8. Add the task entity, Spring Data repository, repository, adapter and `V3__create_tasks.sql`, and annotate `CreateTaskService` with `@Service`. Tests against MySQL: a saved task reads back identical (with and without a completion date, every state), generated ids, titles and descriptions at their limits with emojis and line breaks, duplicates, microsecond timestamps, and a user that doesn't exist rejected by the foreign key.
+[x]8. Add the task entity, Spring Data repository, repository, adapter and `V3__create_tasks.sql`, and annotate `CreateTaskService` with `@Service`. Tests against MySQL: a saved task reads back identical (with and without a completion date, every state), generated ids, titles and descriptions at their limits with emojis and line breaks, duplicates, microsecond timestamps, and a user that doesn't exist rejected by the foreign key.
 
 []9. Add `spring.datasource.connection-fetch=lazy`, with a test that a task creation refused by authorization or validation takes no database connection.
 

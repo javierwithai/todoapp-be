@@ -10,6 +10,7 @@ import com.javiermediavillavegas.todoapp.domain.validators.TaskValidator;
 import java.time.Clock;
 import java.time.Instant;
 import java.util.Objects;
+import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 /**
@@ -17,6 +18,7 @@ import org.springframework.transaction.annotation.Transactional;
  * (TaskValidator), checks that the user exists, and saves the new task with its creation time. The transaction boundary
  * is here (ARCHITECTURE.md, SERVICES).
  */
+@Service
 @Transactional
 public class CreateTaskService implements CreateTask {
 
