@@ -24,7 +24,7 @@ Complete these tasks in order. Finish each layer, including its tests and qualit
 
 [x]8. Add `TASK_NOT_FOUND` and the advice handlers for the two task exceptions: the same 404 for both, with the on-purpose comment and the `WARN` log for `TaskNotOwnedException`. Tests call the handlers directly and check that the responses are identical.
 
-[]9. Add `RetrieveTaskAdapter` and the `GET` in `TaskController`, documented with all its responses and the on-purpose note on the 404 (`@MockitoBean RetrieveTask` added to `TaskControllerTest`, with the permission already given). New `@WebMvcTest` tests: success in each state, missing header or non-numeric ids, and each refusal, including identical bodies for a missing task and another user's task.
+[x]9. Add `RetrieveTaskAdapter` and the `GET` in `TaskController`, documented with all its responses and the on-purpose note on the 404 (`@MockitoBean RetrieveTask` added to `TaskControllerTest`, with the permission already given). New `@WebMvcTest` tests: success in each state, missing header or non-numeric ids, and each refusal, including identical bodies for a missing task and another user's task.
 
 []10. Run the normal tests and the SonarQube and JaCoCo analysis: `./mvnw test jacoco:report sonar:sonar`. Resolve failures and warnings before proceeding.
 
