@@ -20,7 +20,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 /**
- * Tests of the task repository against the TestContainers MySQL (ARCHITECTURE.md, TESTS). Each test is rolled back.
+ * Tests of the task repository against the TestContainers MySQL (TESTING.md, TEST DESIGN). Each test is rolled back.
  * Reading back flushes and clears the persistence context first, so the values really come from MySQL.
  */
 @DatabaseTest

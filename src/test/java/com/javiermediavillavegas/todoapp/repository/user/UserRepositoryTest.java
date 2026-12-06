@@ -13,7 +13,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import static org.assertj.core.api.Assertions.assertThat;
 
 /**
- * Tests of the user repository against the TestContainers MySQL (ARCHITECTURE.md, TESTS). Each test is rolled back.
+ * Tests of the user repository against the TestContainers MySQL (TESTING.md, TEST DESIGN). Each test is rolled back.
  * Reading back flushes and clears the persistence context first, so the values really come from MySQL.
  */
 @DatabaseTest
