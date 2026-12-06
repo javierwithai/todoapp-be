@@ -4,7 +4,7 @@
 
 Allow a person to register as a user of the todo app. The app assigns the new user's id.
 
-## Acceptance criteria
+## Requirements
 
 - A user has an id of type Long, a name and a surname.
 - Name and surname are required and cannot be empty. At most 25 characters each.

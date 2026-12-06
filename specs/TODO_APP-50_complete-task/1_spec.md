@@ -4,7 +4,7 @@
 
 Allow the owner of a task to mark it as completed.
 
-## Acceptance criteria
+## Requirements
 
 - Completion is performed on behalf of an acting user. If that user does not exist, the operation is refused.
 - Only the user associated with a task can change its state. A task owned by someone else cannot be changed by the acting user.

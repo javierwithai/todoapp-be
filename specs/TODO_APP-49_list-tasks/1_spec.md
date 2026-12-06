@@ -4,7 +4,7 @@
 
 Allow a user to list all tasks associated with their user id.
 
-## Acceptance criteria
+## Requirements
 
 - Listing is performed on behalf of an acting user. If that user does not exist, the operation is refused.
 - A user can list tasks only when the requested user id is their own.

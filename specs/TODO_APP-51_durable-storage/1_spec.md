@@ -4,7 +4,7 @@
 
 Ensure that successfully saved users and tasks survive application shutdown and are available when the app starts again.
 
-## Acceptance criteria
+## Requirements
 
 - Users and tasks that have been successfully created or otherwise modified are stored durably.
 - After the app shuts down and starts again, the saved users and tasks and their saved properties are preserved.

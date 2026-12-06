@@ -73,7 +73,7 @@ HOW WE COLLABORATE
 TICKETS
 * Every piece of work (a feature or technical work) is a ticket, with its own folder in specs/, named exactly like its
   branch: specs/<keyword>-<number>_<short-description>/ (e.g. specs/TODO_APP-12_add-due-date/). It contains:
-  * 1_spec.md: what it does, its acceptance criteria, what is out of scope, and examples (concrete inputs and the
+  * 1_spec.md: what it does, its requirements, what is out of scope, and examples (concrete inputs and the
     expected result, e.g. a request and its response).
   * 2_design.md: the models, IN and OUT ports, endpoints, errors and authorization. Agreed before any code is written.
   * 3_tasks.md: the numbered tasks to implement it, done one at a time and in order.

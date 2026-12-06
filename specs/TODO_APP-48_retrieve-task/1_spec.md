@@ -4,7 +4,7 @@
 
 Allow a user to retrieve one of their tasks by task id.
 
-## Acceptance criteria
+## Requirements
 
 - Retrieval is performed on behalf of an acting user. If that user does not exist, the operation is refused.
 - If the task exists and belongs to the acting user, retrieval returns that task and its properties.

@@ -4,7 +4,7 @@
 
 Allow an existing user to create a task that belongs to them.
 
-## Acceptance criteria
+## Requirements
 
 - Every task creation is performed on behalf of an acting user.
 - Task fields
