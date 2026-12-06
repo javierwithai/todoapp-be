@@ -1,8 +1,9 @@
 package com.javiermediavillavegas.todoapp.controller;
 
 import com.javiermediavillavegas.todoapp.controller.adapter.CreateTaskAdapter;
+import com.javiermediavillavegas.todoapp.controller.adapter.TaskAdapter;
 import com.javiermediavillavegas.todoapp.controller.dto.CreateTaskRequest;
-import com.javiermediavillavegas.todoapp.controller.dto.CreateTaskResponse;
+import com.javiermediavillavegas.todoapp.controller.dto.TaskResponse;
 import com.javiermediavillavegas.todoapp.controller.validator.CreateTaskRequestValidator;
 import com.javiermediavillavegas.todoapp.domain.model.Task;
 import com.javiermediavillavegas.todoapp.domain.services.inports.CreateTask;
@@ -32,12 +33,18 @@ import org.springframework.web.bind.annotation.RestController;
 public class TaskController {
 
     private final CreateTaskRequestValidator validator;
-    private final CreateTaskAdapter adapter;
+    private final CreateTaskAdapter createTaskAdapter;
+    private final TaskAdapter taskAdapter;
     private final CreateTask createTask;
 
-    public TaskController(CreateTaskRequestValidator validator, CreateTaskAdapter adapter, CreateTask createTask) {
+    public TaskController(
+            CreateTaskRequestValidator validator,
+            CreateTaskAdapter createTaskAdapter,
+            TaskAdapter taskAdapter,
+            CreateTask createTask) {
         this.validator = validator;
-        this.adapter = adapter;
+        this.createTaskAdapter = createTaskAdapter;
+        this.taskAdapter = taskAdapter;
         this.createTask = createTask;
     }
 
@@ -56,7 +63,7 @@ public class TaskController {
                     schema = @Schema(type = "string", example = "/todo-app/v1/users/7/tasks/12")),
             content = @Content(
                     mediaType = MediaType.APPLICATION_JSON_VALUE,
-                    schema = @Schema(implementation = CreateTaskResponse.class)))
+                    schema = @Schema(implementation = TaskResponse.class)))
     @ApiResponse(
             responseCode = "400",
             description = "Code VALIDATION_FAILED: the Requesting-User-Id header or the user id are missing or not "
@@ -85,7 +92,7 @@ public class TaskController {
                     mediaType = MediaType.APPLICATION_PROBLEM_JSON_VALUE,
                     schema = @Schema(implementation = ProblemDetail.class)))
     @PostMapping
-    public ResponseEntity<CreateTaskResponse> create(
+    public ResponseEntity<TaskResponse> create(
             @Parameter(description = "The user the task is created for.", example = "7")
             @PathVariable("userId") Long userId,
             @Parameter(description = "The user performing the request, filled in by the gateway.", example = "7")
@@ -93,9 +100,9 @@ public class TaskController {
             @RequestBody CreateTaskRequest body,
             HttpServletRequest request) {
         validator.validate(body);
-        Task task = createTask.create(adapter.toInput(requestingUserId, userId, body));
+        Task task = createTask.create(createTaskAdapter.toInput(requestingUserId, userId, body));
         // A path without scheme and host, so it stays right behind the gateway. It includes the context path.
         URI location = URI.create(request.getRequestURI() + "/" + task.id());
-        return ResponseEntity.created(location).body(adapter.toResponse(task));
+        return ResponseEntity.created(location).body(taskAdapter.toResponse(task));
     }
 }

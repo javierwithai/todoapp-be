@@ -20,7 +20,7 @@ Complete these tasks in order. Finish each layer, including its tests and qualit
 
 ## Controller
 
-[]7. Structural: rename `CreateTaskResponse` to `TaskResponse` and move its mapping into `TaskAdapter` (needs `TaskAdapter` added to the `@Import` of `TaskControllerTest`, with the permission already given).
+[x]7. Structural: rename `CreateTaskResponse` to `TaskResponse` and move its mapping into `TaskAdapter` (needs `TaskAdapter` added to the `@Import` of `TaskControllerTest`, with the permission already given).
 
 []8. Add `TASK_NOT_FOUND` and the advice handlers for the two task exceptions: the same 404 for both, with the on-purpose comment and the `WARN` log for `TaskNotOwnedException`. Tests call the handlers directly and check that the responses are identical.
 

@@ -1,6 +1,7 @@
 package com.javiermediavillavegas.todoapp.controller;
 
 import com.javiermediavillavegas.todoapp.controller.adapter.CreateTaskAdapter;
+import com.javiermediavillavegas.todoapp.controller.adapter.TaskAdapter;
 import com.javiermediavillavegas.todoapp.controller.validator.CreateTaskRequestValidator;
 import com.javiermediavillavegas.todoapp.domain.exception.InvalidTaskDetailsException;
 import com.javiermediavillavegas.todoapp.domain.exception.InvalidTaskDetailsException.Violation;
@@ -37,7 +38,7 @@ import static org.mockito.Mockito.when;
  * after another because they share that mock: in parallel, one test's stubbing would answer another's request.
  */
 @WebMvcTest(TaskController.class)
-@Import({CreateTaskRequestValidator.class, CreateTaskAdapter.class})
+@Import({CreateTaskRequestValidator.class, CreateTaskAdapter.class, TaskAdapter.class})
 @Execution(ExecutionMode.SAME_THREAD)
 class TaskControllerTest {
 
