@@ -13,6 +13,7 @@ public enum ProblemCode {
     VALIDATION_FAILED(HttpStatus.BAD_REQUEST),
     OPERATION_NOT_ALLOWED(HttpStatus.FORBIDDEN),
     USER_NOT_FOUND(HttpStatus.NOT_FOUND),
+    TASK_NOT_FOUND(HttpStatus.NOT_FOUND),
     INTERNAL_ERROR(HttpStatus.INTERNAL_SERVER_ERROR);
 
     private final HttpStatus status;

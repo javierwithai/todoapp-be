@@ -3,8 +3,8 @@ package com.javiermediavillavegas.todoapp.controller.dto;
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.time.Instant;
 
-/** Response of POST /v1/users/{userId}/tasks: the task that was created. */
-public record CreateTaskResponse(
+/** A task, as the endpoints that create and retrieve tasks answer it. */
+public record TaskResponse(
         @Schema(description = "Assigned by the app.", example = "12") Long id,
         @Schema(description = "The user the task belongs to.", example = "7") Long userId,
         @Schema(example = "Buy milk") String title,

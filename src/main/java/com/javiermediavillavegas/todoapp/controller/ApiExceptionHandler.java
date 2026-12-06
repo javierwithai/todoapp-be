@@ -5,6 +5,8 @@ import com.javiermediavillavegas.todoapp.controller.validator.ValidationExceptio
 import com.javiermediavillavegas.todoapp.domain.exception.InvalidTaskDetailsException;
 import com.javiermediavillavegas.todoapp.domain.exception.InvalidUserDetailsException;
 import com.javiermediavillavegas.todoapp.domain.exception.OperationNotAllowedException;
+import com.javiermediavillavegas.todoapp.domain.exception.TaskNotFoundException;
+import com.javiermediavillavegas.todoapp.domain.exception.TaskNotOwnedException;
 import com.javiermediavillavegas.todoapp.domain.exception.UserNotFoundException;
 import java.util.Locale;
 import java.util.List;
@@ -77,6 +79,22 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
     @ExceptionHandler(UserNotFoundException.class)
     ProblemDetail userNotFound(UserNotFoundException exception) {
         return problem(ProblemCode.USER_NOT_FOUND, "User " + exception.userId() + " does not exist.");
+    }
+
+    @ExceptionHandler(TaskNotFoundException.class)
+    ProblemDetail taskNotFound(TaskNotFoundException exception) {
+        return taskNotFoundProblem(exception.taskId());
+    }
+
+    /**
+     * Deliberately answers exactly like a task that does not exist, so that nobody can tell whether a task exists for
+     * someone else. The business layer tells the truth (TaskNotOwnedException); only this bridge hides it. The log is
+     * the only place the difference survives, so it records it, with ids only.
+     */
+    @ExceptionHandler(TaskNotOwnedException.class)
+    ProblemDetail taskNotOwned(TaskNotOwnedException exception) {
+        LOG.warn("User {} asked for task {}, which belongs to another user", exception.userId(), exception.taskId());
+        return taskNotFoundProblem(exception.taskId());
     }
 
     /**
@@ -231,6 +249,10 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
                 "The request has " + count + " invalid " + (count == 1 ? "field." : "fields."));
         problem.setProperty("errors", violations);
         return problem;
+    }
+
+    private static ProblemDetail taskNotFoundProblem(Long taskId) {
+        return problem(ProblemCode.TASK_NOT_FOUND, "Task " + taskId + " does not exist.");
     }
 
     private static ProblemDetail problem(ProblemCode code, String detail) {

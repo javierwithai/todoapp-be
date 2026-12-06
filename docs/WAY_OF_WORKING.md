@@ -56,6 +56,7 @@ Before merging a feature branch into main:
 * Whenever a SonarQube rule, quality gate or won't-fix decision changes (with permission), its export in sonarqube/
   is updated in the same change (./sonar export).
 * New tests that test the feature have been added (see docs/TESTING.md).
+* Every TODO that names the ticket is implemented. The last task checks that none is left.
 * Docs are updated if any decision changed.
 
 HOW WE COLLABORATE
@@ -101,6 +102,12 @@ ADDING NEW FUNCTIONALITY (IMPLEMENTATION PHASE)
   semantically to different commits.
   * The analysis (SonarQube and JaCoCo) is always run before a layer is finished. If SonarQube is not running, the
     agent starts it (./sonar up) and says so. Stopping it is left to the developer.
+* When a task has to add a method to an OUT port that already has an implementation, the build cannot compile until
+  the implementation has the method. The port method goes in Domain together with a placeholder implementation: it
+  throws UnsupportedOperationException, carries a `// TODO(<date>, <author>) <ticket>: implemented in Repositories`
+  comment, and has a test that expects the exception. Repositories replaces the placeholder with the real
+  implementation and removes that test. That test exists only to be removed, so removing it needs no permission (see
+  the GOLDEN RULE in CODE_QUALITY.md).
 * Tests are written together with the code they test, never afterwards: a component and its tests are one step.
   We do "add X and its tests, add Y and its tests, add Z and its tests", never "add X, Y and Z, then their tests".
 * Within a task, the tests come first and are approved before the implementation:
@@ -110,7 +117,9 @@ ADDING NEW FUNCTIONALITY (IMPLEMENTATION PHASE)
   2. Run the tests to show that they compile and fail.
   3. The tests are reviewed, adjusted and approved. No implementation is written before the approval.
   4. Stage the approved tests (git add), so that any later change to them shows in git diff.
-  5. Implement until all the tests pass and coverage is 100%, then commit the code and its tests together.
+  5. Implement until all the tests pass and coverage is 100%, then stop: the changes are neither staged nor
+     committed, so that the developer can check in the IDE's commit window that no test was changed. The code and its
+     tests are committed together only when the developer says so.
 * A missing case discovered while implementing gets a new test without stopping, and it is pointed out when the task
   is finished.
 * Configuration is not a step of its own. It goes with the layer it serves (e.g. an HTTP repository's property record

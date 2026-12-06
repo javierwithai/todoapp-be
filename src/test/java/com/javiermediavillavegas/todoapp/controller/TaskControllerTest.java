@@ -1,6 +1,8 @@
 package com.javiermediavillavegas.todoapp.controller;
 
 import com.javiermediavillavegas.todoapp.controller.adapter.CreateTaskAdapter;
+import com.javiermediavillavegas.todoapp.controller.adapter.RetrieveTaskAdapter;
+import com.javiermediavillavegas.todoapp.controller.adapter.TaskAdapter;
 import com.javiermediavillavegas.todoapp.controller.validator.CreateTaskRequestValidator;
 import com.javiermediavillavegas.todoapp.domain.exception.InvalidTaskDetailsException;
 import com.javiermediavillavegas.todoapp.domain.exception.InvalidTaskDetailsException.Violation;
@@ -9,6 +11,7 @@ import com.javiermediavillavegas.todoapp.domain.exception.UserNotFoundException;
 import com.javiermediavillavegas.todoapp.domain.model.Task;
 import com.javiermediavillavegas.todoapp.domain.model.TaskState;
 import com.javiermediavillavegas.todoapp.domain.services.inports.CreateTask;
+import com.javiermediavillavegas.todoapp.domain.services.inports.RetrieveTask;
 import java.time.Instant;
 import java.util.List;
 import org.junit.jupiter.api.Test;
@@ -37,7 +40,7 @@ import static org.mockito.Mockito.when;
  * after another because they share that mock: in parallel, one test's stubbing would answer another's request.
  */
 @WebMvcTest(TaskController.class)
-@Import({CreateTaskRequestValidator.class, CreateTaskAdapter.class})
+@Import({CreateTaskRequestValidator.class, CreateTaskAdapter.class, RetrieveTaskAdapter.class, TaskAdapter.class})
 @Execution(ExecutionMode.SAME_THREAD)
 class TaskControllerTest {
 
@@ -53,6 +56,9 @@ class TaskControllerTest {
 
     @MockitoBean
     private CreateTask createTask;
+
+    @MockitoBean
+    private RetrieveTask retrieveTask;
 
     @Test
     void createsATaskAndReturnsIt() {
