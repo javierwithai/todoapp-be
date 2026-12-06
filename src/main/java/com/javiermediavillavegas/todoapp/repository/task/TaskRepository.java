@@ -4,6 +4,7 @@ import com.javiermediavillavegas.todoapp.domain.model.NewTask;
 import com.javiermediavillavegas.todoapp.domain.model.Task;
 import com.javiermediavillavegas.todoapp.domain.services.outports.TaskPersistence;
 import com.javiermediavillavegas.todoapp.repository.task.adapter.TaskEntityAdapter;
+import java.util.List;
 import java.util.Optional;
 import org.springframework.stereotype.Repository;
 
@@ -27,5 +28,11 @@ public class TaskRepository implements TaskPersistence {
     @Override
     public Optional<Task> find(Long taskId) {
         return tasks.findById(taskId).map(adapter::toModel);
+    }
+
+    @Override
+    public List<Task> findByUserId(Long userId) {
+        // TODO(2026-12-06, Javier) TODO_APP-49: implemented in Repositories
+        throw new UnsupportedOperationException();
     }
 }

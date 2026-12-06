@@ -4,7 +4,7 @@ Complete these tasks in order. Finish each layer, including its tests and qualit
 
 ## Domain
 
-[]1. Add the `ListTasks` IN port and `TaskPersistence.findByUserId(Long userId)`, with a placeholder in `TaskRepository` (it throws `UnsupportedOperationException`, with a `// TODO(2026-12-06, Javier) TODO_APP-49: implemented in Repositories` comment and a test that expects the exception), as `WAY_OF_WORKING.md` describes.
+[x]1. Add the `ListTasks` IN port and `TaskPersistence.findByUserId(Long userId)`, with a placeholder in `TaskRepository` (it throws `UnsupportedOperationException`, with a `// TODO(2026-12-06, Javier) TODO_APP-49: implemented in Repositories` comment and a test that expects the exception), as `WAY_OF_WORKING.md` describes.
 
 []2. Add `ListTasksService` (`@Service`, `@Transactional(readOnly = true)`). Tests: the user gets their tasks with one lookup and no user check; no tasks for an existing user gives an empty list; no tasks for a missing user gives `UserNotFoundException`; an acting user who is not the same is refused before anything is looked up.
 
