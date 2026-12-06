@@ -117,7 +117,9 @@ ADDING NEW FUNCTIONALITY (IMPLEMENTATION PHASE)
   2. Run the tests to show that they compile and fail.
   3. The tests are reviewed, adjusted and approved. No implementation is written before the approval.
   4. Stage the approved tests (git add), so that any later change to them shows in git diff.
-  5. Implement until all the tests pass and coverage is 100%, then commit the code and its tests together.
+  5. Implement until all the tests pass and coverage is 100%, then stop: the changes are neither staged nor
+     committed, so that the developer can check in the IDE's commit window that no test was changed. The code and its
+     tests are committed together only when the developer says so.
 * A missing case discovered while implementing gets a new test without stopping, and it is pointed out when the task
   is finished.
 * Configuration is not a step of its own. It goes with the layer it serves (e.g. an HTTP repository's property record
