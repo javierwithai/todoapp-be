@@ -115,7 +115,9 @@ class RetrieveTaskServiceTest {
         Task ofAnotherUser = new Task(12L, 8L, "Buy milk", "Get milk", TaskState.PENDING, CREATED, null);
         when(taskPersistence.find(12L)).thenReturn(Optional.of(ofAnotherUser));
 
-        assertThatThrownBy(() -> service.retrieve(new Input(7L, 7L, 12L))).isInstanceOf(TaskNotOwnedException.class);
+        Input input = new Input(7L, 7L, 12L);
+
+        assertThatThrownBy(() -> service.retrieve(input)).isInstanceOf(TaskNotOwnedException.class);
 
         InOrder order = inOrder(taskPersistence, ensureUserExists);
         order.verify(taskPersistence).find(12L);
