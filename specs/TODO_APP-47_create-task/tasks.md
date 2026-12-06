@@ -34,7 +34,7 @@ Complete these tasks in order. Finish each layer, including its tests and qualit
 
 [x]13. Add the response DTO, the controller adapter and `TaskController`, documented with OpenAPI annotations (the endpoint and all its responses), and its `@WebMvcTest` tests: success with its `Location`, a missing header, fields or body, wrong types, and each domain refusal.
 
-[]14. Run the normal tests and the SonarQube and JaCoCo analysis: `./mvnw test jacoco:report sonar:sonar`. Resolve failures and warnings before proceeding.
+[x]14. Run the normal tests and the SonarQube and JaCoCo analysis: `./mvnw test jacoco:report sonar:sonar`. Resolve failures and warnings before proceeding.
 
 ## End-to-end
 
