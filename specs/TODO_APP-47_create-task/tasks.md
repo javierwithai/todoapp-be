@@ -32,7 +32,7 @@ Complete these tasks in order. Finish each layer, including its tests and qualit
 
 [x]12. In the advice, first as a structural change, extract the methods that build the violations. Then add the `OPERATION_NOT_ALLOWED` and `USER_NOT_FOUND` codes and the handlers for the three new exceptions, with their tests.
 
-[]13. Add the response DTO, the controller adapter and `TaskController`, documented with OpenAPI annotations (the endpoint and all its responses), and its `@WebMvcTest` tests: success with its `Location`, a missing header, fields or body, wrong types, and each domain refusal.
+[x]13. Add the response DTO, the controller adapter and `TaskController`, documented with OpenAPI annotations (the endpoint and all its responses), and its `@WebMvcTest` tests: success with its `Location`, a missing header, fields or body, wrong types, and each domain refusal.
 
 []14. Run the normal tests and the SonarQube and JaCoCo analysis: `./mvnw test jacoco:report sonar:sonar`. Resolve failures and warnings before proceeding.
 
