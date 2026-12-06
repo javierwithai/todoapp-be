@@ -40,4 +40,4 @@ Complete these tasks in order. Finish each layer, including its tests and qualit
 
 [x]15. Add an end-to-end test: a registered user creates a task, checked in the response and the database; and creating a task for another user is refused with 403, saving nothing. Keep the test independent using the established end-to-end cleanup.
 
-[]16. Run the complete build, including end-to-end tests: `./mvnw verify`. Confirm the SonarQube quality gate passes and update the documentation if implementation decisions changed.
+[x]16. Run the complete build, including end-to-end tests: `./mvnw verify`. Confirm the SonarQube quality gate passes and update the documentation if implementation decisions changed.
