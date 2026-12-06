@@ -6,7 +6,7 @@ import com.javiermediavillavegas.todoapp.domain.services.outports.UserPersistenc
 import com.javiermediavillavegas.todoapp.repository.user.adapter.UserEntityAdapter;
 import org.springframework.stereotype.Repository;
 
-/** Saves users in MySQL, implementing the UserPersistence OUT port. */
+/** Saves and looks up users in MySQL, implementing the UserPersistence OUT port. */
 @Repository
 public class UserRepository implements UserPersistence {
 
@@ -21,5 +21,10 @@ public class UserRepository implements UserPersistence {
     @Override
     public User save(NewUser newUser) {
         return adapter.toModel(users.save(adapter.toEntity(newUser)));
+    }
+
+    @Override
+    public boolean exists(Long userId) {
+        return users.existsById(userId);
     }
 }

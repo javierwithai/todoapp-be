@@ -38,25 +38,16 @@ public final class UserValidator {
         }
     }
 
-    /** A blank value is only BLANK; otherwise its characters and its length are checked independently. */
     private static void check(Property property, String value, List<Violation> violations) {
-        if (value.isBlank()) {
-            violations.add(new Violation(property, Reason.BLANK));
-            return;
-        }
-        if (!ALLOWED_CHARACTERS.matcher(value).matches()) {
-            violations.add(new Violation(property, Reason.INVALID_CHARACTERS));
-        }
-        if (length(value) > MAX_LENGTH) {
-            violations.add(new Violation(property, Reason.TOO_LONG));
-        }
+        TextRules.check(value, ALLOWED_CHARACTERS, MAX_LENGTH)
+                .forEach(problem -> violations.add(new Violation(property, reason(problem))));
     }
 
-    /**
-     * Characters as MySQL counts them in a VARCHAR (code points), so a letter outside Unicode's basic plane, such as
-     * some rare Chinese characters, counts once (String.length() would count it twice).
-     */
-    private static int length(String value) {
-        return value.codePointCount(0, value.length());
+    private static Reason reason(TextRules.Problem problem) {
+        return switch (problem) {
+            case BLANK -> Reason.BLANK;
+            case INVALID_CHARACTERS -> Reason.INVALID_CHARACTERS;
+            case TOO_LONG -> Reason.TOO_LONG;
+        };
     }
 }

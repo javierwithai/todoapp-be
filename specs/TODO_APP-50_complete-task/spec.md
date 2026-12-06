@@ -8,10 +8,10 @@ Allow the owner of a task to mark it as completed.
 
 - Completion is performed on behalf of an acting user. If that user does not exist, the operation is refused.
 - Only the user associated with a task can change its state. A task owned by someone else cannot be changed by the acting user.
-- A task in `PENDING` transitions to `COMPLETED` when its owner completes it.
+- A task in `PENDING` or `IN_PROGRESS` transitions to `COMPLETED` when its owner completes it.
 - Completing a task sets its completion date automatically to the exact current moment in UTC.
 - Completing a task that is already `COMPLETED` succeeds without changing its original completion date.
-- A completed task cannot transition back to `PENDING`.
+- A completed task cannot transition back to `PENDING` or `IN_PROGRESS`.
 - A successful state change is saved durably and remains in effect after the app restarts.
 
 ## Out of scope

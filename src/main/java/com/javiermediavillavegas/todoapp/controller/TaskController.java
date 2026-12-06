@@ -1,0 +1,101 @@
+package com.javiermediavillavegas.todoapp.controller;
+
+import com.javiermediavillavegas.todoapp.controller.adapter.CreateTaskAdapter;
+import com.javiermediavillavegas.todoapp.controller.dto.CreateTaskRequest;
+import com.javiermediavillavegas.todoapp.controller.dto.CreateTaskResponse;
+import com.javiermediavillavegas.todoapp.controller.validator.CreateTaskRequestValidator;
+import com.javiermediavillavegas.todoapp.domain.model.Task;
+import com.javiermediavillavegas.todoapp.domain.services.inports.CreateTask;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.headers.Header;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.servlet.http.HttpServletRequest;
+import java.net.URI;
+import org.springframework.http.MediaType;
+import org.springframework.http.ProblemDetail;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+/** The tasks of a user. */
+@RestController
+@RequestMapping("/v1/users/{userId}/tasks")
+@Tag(name = "Tasks")
+public class TaskController {
+
+    private final CreateTaskRequestValidator validator;
+    private final CreateTaskAdapter adapter;
+    private final CreateTask createTask;
+
+    public TaskController(CreateTaskRequestValidator validator, CreateTaskAdapter adapter, CreateTask createTask) {
+        this.validator = validator;
+        this.adapter = adapter;
+        this.createTask = createTask;
+    }
+
+    @Operation(
+            summary = "Create a task",
+            description = "Creates a PENDING task for the user in the path, who must be the user in the "
+                    + "Requesting-User-Id header. Title and description are trimmed; the title must then have 1 to "
+                    + "100 characters and the description 1 to 1000. Control characters are not allowed, except line "
+                    + "breaks and tabs in the description. Several tasks can have the same title and description.")
+    @ApiResponse(
+            responseCode = "201",
+            description = "The task was created.",
+            headers = @Header(
+                    name = "Location",
+                    description = "Path of the new task.",
+                    schema = @Schema(type = "string", example = "/todo-app/v1/users/7/tasks/12")),
+            content = @Content(
+                    mediaType = MediaType.APPLICATION_JSON_VALUE,
+                    schema = @Schema(implementation = CreateTaskResponse.class)))
+    @ApiResponse(
+            responseCode = "400",
+            description = "Code VALIDATION_FAILED: the Requesting-User-Id header or the user id are missing or not "
+                    + "numbers, the body cannot be read, or title or description are missing or break their rules. "
+                    + "\"errors\" lists each problem with its field, code (REQUIRED, INVALID, MALFORMED or TOO_LONG) "
+                    + "and message.",
+            content = @Content(
+                    mediaType = MediaType.APPLICATION_PROBLEM_JSON_VALUE,
+                    schema = @Schema(implementation = ProblemDetail.class)))
+    @ApiResponse(
+            responseCode = "403",
+            description = "Code OPERATION_NOT_ALLOWED: the requesting user is not the user in the path.",
+            content = @Content(
+                    mediaType = MediaType.APPLICATION_PROBLEM_JSON_VALUE,
+                    schema = @Schema(implementation = ProblemDetail.class)))
+    @ApiResponse(
+            responseCode = "404",
+            description = "Code USER_NOT_FOUND: the user does not exist.",
+            content = @Content(
+                    mediaType = MediaType.APPLICATION_PROBLEM_JSON_VALUE,
+                    schema = @Schema(implementation = ProblemDetail.class)))
+    @ApiResponse(
+            responseCode = "500",
+            description = "Code INTERNAL_ERROR: an unexpected error. \"requestId\" identifies the request.",
+            content = @Content(
+                    mediaType = MediaType.APPLICATION_PROBLEM_JSON_VALUE,
+                    schema = @Schema(implementation = ProblemDetail.class)))
+    @PostMapping
+    public ResponseEntity<CreateTaskResponse> create(
+            @Parameter(description = "The user the task is created for.", example = "7")
+            @PathVariable("userId") Long userId,
+            @Parameter(description = "The user performing the request, filled in by the gateway.", example = "7")
+            @RequestHeader("Requesting-User-Id") Long requestingUserId,
+            @RequestBody CreateTaskRequest body,
+            HttpServletRequest request) {
+        validator.validate(body);
+        Task task = createTask.create(adapter.toInput(requestingUserId, userId, body));
+        // A path without scheme and host, so it stays right behind the gateway. It includes the context path.
+        URI location = URI.create(request.getRequestURI() + "/" + task.id());
+        return ResponseEntity.created(location).body(adapter.toResponse(task));
+    }
+}
