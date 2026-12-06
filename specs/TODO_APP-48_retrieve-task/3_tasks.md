@@ -8,7 +8,7 @@ Complete these tasks in order. Finish each layer, including its tests and qualit
 
 [x]2. Add the `RetrieveTask` IN port and `TaskPersistence.find(Long taskId)`, with a placeholder in `TaskRepository` (it throws `UnsupportedOperationException`, with a `// TODO TODO_APP-48` comment and a test that expects the exception), as `WAY_OF_WORKING.md` describes.
 
-[]3. Add `RetrieveTaskService` (`@Service`, `@Transactional(readOnly = true)`). Tests: the owner gets the task with one lookup and no user check; a task of another user gives `TaskNotOwnedException`; no task gives `TaskNotFoundException`; a missing user is reported before either; a user who is not the same is refused before anything is looked up.
+[x]3. Add `RetrieveTaskService` (`@Service`, `@Transactional(readOnly = true)`). Tests: the owner gets the task with one lookup and no user check; a task of another user gives `TaskNotOwnedException`; no task gives `TaskNotFoundException`; a missing user is reported before either; a user who is not the same is refused before anything is looked up.
 
 []4. Run the normal tests and the SonarQube and JaCoCo analysis: `./mvnw test jacoco:report sonar:sonar`. Resolve failures and warnings before proceeding.
 
