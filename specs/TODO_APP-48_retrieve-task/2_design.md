@@ -53,5 +53,5 @@ user"), since the log is the only place the difference survives.
 
 ## Existing tests
 
-Only `TaskControllerTest` changes, with permission, and only in its setup: `TaskAdapter` is added to its `@Import`, and
-a `@MockitoBean RetrieveTask` is added. Its tests stay as they are, and the new tests go in new classes.
+Only `TaskControllerTest` changes, with permission, and only in its setup: `TaskAdapter` and `RetrieveTaskAdapter` are added to
+its `@Import`, and a `@MockitoBean RetrieveTask` is added. Its tests stay as they are, and the new tests go in new classes.

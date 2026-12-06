@@ -9,6 +9,7 @@ import com.javiermediavillavegas.todoapp.domain.exception.TaskNotOwnedException;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.parallel.Isolated;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.ProblemDetail;
 
@@ -18,7 +19,11 @@ import static org.assertj.core.api.Assertions.assertThat;
  * Unit test (no Spring) of how {@link ApiExceptionHandler} answers a task that does not exist and a task that belongs
  * to another user. Both get the same response on purpose, so that nobody can tell whether a task exists for someone
  * else; only the log keeps the difference.
+ *
+ * <p>Isolated: it captures the log of a logger that is global to the JVM, and a Spring test starting at the same time
+ * can reinitialize logging and detach the capture.
  */
+@Isolated
 class ApiExceptionHandlerTaskNotFoundTest {
 
     private final ApiExceptionHandler handler = new ApiExceptionHandler();

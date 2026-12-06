@@ -32,4 +32,4 @@ Complete these tasks in order. Finish each layer, including its tests and qualit
 
 [x]11. Add an end-to-end test: a user creates a task and retrieves it, and the same request for another user's task gets the same 404 as for a task that doesn't exist. Keep the test independent using the established end-to-end cleanup.
 
-[]12. Run the complete build, including end-to-end tests: `./mvnw verify`. Confirm the SonarQube quality gate passes, that no TODO that names `TODO_APP-48` is left in the code, and update the documentation if implementation decisions changed.
+[x]12. Run the complete build, including end-to-end tests: `./mvnw verify`. Confirm the SonarQube quality gate passes, that no TODO that names `TODO_APP-48` is left in the code, and update the documentation if implementation decisions changed.
