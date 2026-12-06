@@ -259,7 +259,7 @@ AUTHORIZATION
   * Authorization rules, simple ones included (e.g. requesting user == target user), live in components in
     domain/authorization, which are injected into the services. This keeps them in one place, shared among services.
   * Only when the permissions have to be changed dynamically (e.g. by external users), the rules are defined in the
-    ticket's spec.md and the permission data is obtained through OUT ports.
+    ticket's 1_spec.md and the permission data is obtained through OUT ports.
 
 ERRORS
 * Format
