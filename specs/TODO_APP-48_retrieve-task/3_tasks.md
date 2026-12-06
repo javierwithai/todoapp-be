@@ -14,7 +14,7 @@ Complete these tasks in order. Finish each layer, including its tests and qualit
 
 ## Repository
 
-[]5. Implement `TaskRepository.find` with Spring Data's `findById`, replacing the placeholder and removing its test. MySQL tests in a new class: no tasks at all, other tasks but not this one, the task exists, and tasks of other users exist too.
+[x]5. Implement `TaskRepository.find` with Spring Data's `findById`, replacing the placeholder and removing its test. MySQL tests in a new class: no tasks at all, other tasks but not this one, the task exists, and tasks of other users exist too.
 
 []6. Run the normal tests and the SonarQube and JaCoCo analysis: `./mvnw test jacoco:report sonar:sonar`. Resolve failures and warnings before proceeding.
 

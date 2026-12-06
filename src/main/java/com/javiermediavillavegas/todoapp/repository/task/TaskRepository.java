@@ -7,7 +7,7 @@ import com.javiermediavillavegas.todoapp.repository.task.adapter.TaskEntityAdapt
 import java.util.Optional;
 import org.springframework.stereotype.Repository;
 
-/** Saves tasks in MySQL, implementing the TaskPersistence OUT port. */
+/** Saves and finds tasks in MySQL, implementing the TaskPersistence OUT port. */
 @Repository
 public class TaskRepository implements TaskPersistence {
 
@@ -26,7 +26,6 @@ public class TaskRepository implements TaskPersistence {
 
     @Override
     public Optional<Task> find(Long taskId) {
-        // TODO TODO_APP-48: implemented in Repositories
-        throw new UnsupportedOperationException();
+        return tasks.findById(taskId).map(adapter::toModel);
     }
 }
