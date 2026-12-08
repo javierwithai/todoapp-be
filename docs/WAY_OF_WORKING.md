@@ -89,6 +89,12 @@ TICKETS
     * The mark is updated as the work goes: [IN PROGRESS] when the task starts, [x] when it is finished, in the same
       commit as the task's last change.
 * 1_spec.md, 2_design.md and 3_tasks.md are written and agreed before the implementation starts.
+* The first line of each ticket's 1_spec.md is "Ticket state: <state>", so that a search shows the state of every
+  ticket. The state is one of
+  * NOT_STARTED: from the creation of 1_spec.md, while the spec, design and tasks are agreed.
+  * IN_PROGRESS: set when the first task in 3_tasks.md is marked [IN PROGRESS].
+  * FINISHED: set in the same commit that marks the last task [x], once the DEFINITION OF DONE is met.
+* State changes are committed on the ticket's branch, so main only shows them after the merge.
 * template_init_spec/ is not a ticket: it is the record of how this project's template was built.
 
 ADDING NEW FUNCTIONALITY (IMPLEMENTATION PHASE)

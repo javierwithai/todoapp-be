@@ -1,3 +1,5 @@
+Ticket state: NOT_STARTED
+
 # Complete a task
 
 ## What it does

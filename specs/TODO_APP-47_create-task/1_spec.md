@@ -1,3 +1,5 @@
+Ticket state: FINISHED
+
 # Create a task
 
 ## What it does

@@ -1,3 +1,5 @@
+Ticket state: FINISHED
+
 # Retrieve a task
 
 ## What it does
