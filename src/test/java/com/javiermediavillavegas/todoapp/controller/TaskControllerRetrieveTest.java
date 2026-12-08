@@ -9,6 +9,7 @@ import com.javiermediavillavegas.todoapp.domain.exception.UserNotFoundException;
 import com.javiermediavillavegas.todoapp.domain.model.Task;
 import com.javiermediavillavegas.todoapp.domain.model.TaskState;
 import com.javiermediavillavegas.todoapp.domain.services.inports.CreateTask;
+import com.javiermediavillavegas.todoapp.domain.services.inports.ListTasks;
 import com.javiermediavillavegas.todoapp.domain.services.inports.RetrieveTask;
 import java.io.UnsupportedEncodingException;
 import java.time.Instant;
@@ -49,6 +50,9 @@ class TaskControllerRetrieveTest {
 
     @MockitoBean
     private RetrieveTask retrieveTask;
+
+    @MockitoBean
+    private ListTasks listTasks;
 
     @Test
     void returnsAPendingTaskWithNoCompletionDateAndNoLocation() {

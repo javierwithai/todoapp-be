@@ -9,6 +9,7 @@ import com.javiermediavillavegas.todoapp.domain.exception.UserNotFoundException;
 import com.javiermediavillavegas.todoapp.domain.model.Task;
 import com.javiermediavillavegas.todoapp.domain.model.TaskState;
 import com.javiermediavillavegas.todoapp.domain.services.inports.CreateTask;
+import com.javiermediavillavegas.todoapp.domain.services.inports.ListTasks;
 import com.javiermediavillavegas.todoapp.domain.services.inports.RetrieveTask;
 import java.time.Instant;
 import java.util.List;
@@ -57,6 +58,9 @@ class TaskControllerTest {
 
     @MockitoBean
     private RetrieveTask retrieveTask;
+
+    @MockitoBean
+    private ListTasks listTasks;
 
     @Test
     void createsATaskAndReturnsIt() {

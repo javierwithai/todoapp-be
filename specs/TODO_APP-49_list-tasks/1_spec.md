@@ -7,7 +7,7 @@ Allow a user to list all tasks associated with their user id.
 ## Requirements
 
 - Listing is performed on behalf of an acting user, for the tasks of a given user.
-- Listing returns every task that belongs to that user, whatever its state (`PENDING` or `COMPLETED`), with its properties. Listing does not change any task.
+- Listing returns every task that belongs to that user, whatever its state, with its properties. Listing does not change any task.
 - Checks are made in this order, stopping at the first one that fails:
   1. Authorization: the acting user must be the user whose tasks are asked for. Otherwise listing is refused as not authorized.
   2. That user must exist. Otherwise listing is refused because the user does not exist.

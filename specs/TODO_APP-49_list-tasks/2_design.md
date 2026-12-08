@@ -45,12 +45,14 @@ No new exception, handler or `ProblemCode` is needed. Authorization runs first, 
 ## Controller and persistence
 
 - `TaskController` gets the `GET` method, documented with all its responses. It returns `List<TaskResponse>`, mapped
-  with the existing `TaskAdapter`. A new `ListTasksAdapter` builds the input.
+  with `TaskAdapter`, which also builds the input. It is the only task adapter: one per operation would give the
+  controller more constructor parameters than SonarQube allows (`java:S107`).
 - `TaskJpaRepository` gets the derived query `findByUserIdOrderByCreationDateAscIdAsc(Long userId)`.
   `TaskRepository.findByUserId` maps its result with the existing `TaskEntityAdapter`.
 - No migration and no new index: the foreign key `fk_tasks_user` already indexes `user_id`.
 
 ## Existing tests
 
-Only `TaskControllerTest` changes, with permission, and only in its setup: `ListTasksAdapter` is added to its `@Import`,
-and a `@MockitoBean ListTasks` is added. Its tests stay as they are, and the new tests go in new classes.
+Only `TaskControllerTest` and `TaskControllerRetrieveTest` change, with permission, and only in their setup:
+their `@Import` names `TaskAdapter` as the only adapter, and a `@MockitoBean ListTasks` is added. Their tests stay as they are,
+and the new tests go in new classes.

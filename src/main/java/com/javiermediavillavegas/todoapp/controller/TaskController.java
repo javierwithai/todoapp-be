@@ -6,16 +6,19 @@ import com.javiermediavillavegas.todoapp.controller.dto.TaskResponse;
 import com.javiermediavillavegas.todoapp.controller.validator.CreateTaskRequestValidator;
 import com.javiermediavillavegas.todoapp.domain.model.Task;
 import com.javiermediavillavegas.todoapp.domain.services.inports.CreateTask;
+import com.javiermediavillavegas.todoapp.domain.services.inports.ListTasks;
 import com.javiermediavillavegas.todoapp.domain.services.inports.RetrieveTask;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.headers.Header;
+import io.swagger.v3.oas.annotations.media.ArraySchema;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
 import java.net.URI;
+import java.util.List;
 import org.springframework.http.MediaType;
 import org.springframework.http.ProblemDetail;
 import org.springframework.http.ResponseEntity;
@@ -37,16 +40,19 @@ public class TaskController {
     private final TaskAdapter taskAdapter;
     private final CreateTask createTask;
     private final RetrieveTask retrieveTask;
+    private final ListTasks listTasks;
 
     public TaskController(
             CreateTaskRequestValidator validator,
             TaskAdapter taskAdapter,
             CreateTask createTask,
-            RetrieveTask retrieveTask) {
+            RetrieveTask retrieveTask,
+            ListTasks listTasks) {
         this.validator = validator;
         this.taskAdapter = taskAdapter;
         this.createTask = createTask;
         this.retrieveTask = retrieveTask;
+        this.listTasks = listTasks;
     }
 
     @Operation(
@@ -156,5 +162,52 @@ public class TaskController {
             @RequestHeader("Requesting-User-Id") Long requestingUserId) {
         return taskAdapter.toResponse(
                 retrieveTask.retrieve(taskAdapter.toRetrieveInput(requestingUserId, userId, taskId)));
+    }
+
+    @Operation(
+            summary = "List the tasks of a user",
+            description = "Returns every task of the user in the path, who must be the user in the Requesting-User-Id "
+                    + "header, whatever its state, ordered by creation date, oldest first. It changes nothing.")
+    @ApiResponse(
+            responseCode = "200",
+            description = "The tasks. The list is empty if the user has none.",
+            content = @Content(
+                    mediaType = MediaType.APPLICATION_JSON_VALUE,
+                    array = @ArraySchema(schema = @Schema(implementation = TaskResponse.class))))
+    @ApiResponse(
+            responseCode = "400",
+            description = "Code VALIDATION_FAILED: the Requesting-User-Id header or the user id are missing or not "
+                    + "numbers. \"errors\" lists each problem with its field, code (REQUIRED or INVALID) and message.",
+            content = @Content(
+                    mediaType = MediaType.APPLICATION_PROBLEM_JSON_VALUE,
+                    schema = @Schema(implementation = ProblemDetail.class)))
+    @ApiResponse(
+            responseCode = "403",
+            description = "Code OPERATION_NOT_ALLOWED: the requesting user is not the user in the path. It is "
+                    + "answered whether or not the user exists.",
+            content = @Content(
+                    mediaType = MediaType.APPLICATION_PROBLEM_JSON_VALUE,
+                    schema = @Schema(implementation = ProblemDetail.class)))
+    @ApiResponse(
+            responseCode = "404",
+            description = "Code USER_NOT_FOUND: the user does not exist.",
+            content = @Content(
+                    mediaType = MediaType.APPLICATION_PROBLEM_JSON_VALUE,
+                    schema = @Schema(implementation = ProblemDetail.class)))
+    @ApiResponse(
+            responseCode = "500",
+            description = "Code INTERNAL_ERROR: an unexpected error. \"requestId\" identifies the request.",
+            content = @Content(
+                    mediaType = MediaType.APPLICATION_PROBLEM_JSON_VALUE,
+                    schema = @Schema(implementation = ProblemDetail.class)))
+    @GetMapping
+    public List<TaskResponse> list(
+            @Parameter(description = "The user whose tasks are asked for.", example = "7")
+            @PathVariable("userId") Long userId,
+            @Parameter(description = "The user performing the request, filled in by the gateway.", example = "7")
+            @RequestHeader("Requesting-User-Id") Long requestingUserId) {
+        return listTasks.list(taskAdapter.toListInput(requestingUserId, userId)).stream()
+                .map(taskAdapter::toResponse)
+                .toList();
     }
 }

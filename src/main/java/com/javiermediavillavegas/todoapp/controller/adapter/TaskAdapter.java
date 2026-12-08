@@ -4,6 +4,7 @@ import com.javiermediavillavegas.todoapp.controller.dto.CreateTaskRequest;
 import com.javiermediavillavegas.todoapp.controller.dto.TaskResponse;
 import com.javiermediavillavegas.todoapp.domain.model.Task;
 import com.javiermediavillavegas.todoapp.domain.services.inports.CreateTask;
+import com.javiermediavillavegas.todoapp.domain.services.inports.ListTasks;
 import com.javiermediavillavegas.todoapp.domain.services.inports.RetrieveTask;
 import org.springframework.stereotype.Component;
 
@@ -30,6 +31,14 @@ public class TaskAdapter {
      */
     public RetrieveTask.Input toRetrieveInput(Long requestingUserId, Long userId, Long taskId) {
         return new RetrieveTask.Input(requestingUserId, userId, taskId);
+    }
+
+    /**
+     * @param requestingUserId the user performing the request
+     * @param userId           the user whose tasks are asked for
+     */
+    public ListTasks.Input toListInput(Long requestingUserId, Long userId) {
+        return new ListTasks.Input(requestingUserId, userId);
     }
 
     public TaskResponse toResponse(Task task) {

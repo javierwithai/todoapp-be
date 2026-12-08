@@ -18,9 +18,9 @@ Complete these tasks in order. Finish each layer, including its tests and qualit
 
 ## Controller
 
-[]6. Add `ListTasksAdapter` and the `GET` in `TaskController`, documented with all its responses (`@MockitoBean ListTasks` and `ListTasksAdapter` in the `@Import` added to `TaskControllerTest`, with the permission already given in the design). New `@WebMvcTest` tests: success with tasks in each state, an empty list, missing header or non-numeric ids, and each refusal (403, 404).
+[x]6. Add the list input to `TaskAdapter`, merging the other task adapters into it, and the `GET` in `TaskController`, documented with all its responses (`@MockitoBean ListTasks` added and the `@Import` adjusted in `TaskControllerTest` and `TaskControllerRetrieveTest`, with the permission already given in the design). New `@WebMvcTest` tests: success with tasks in each state, an empty list, missing header or non-numeric ids, and each refusal (403, 404).
 
-[]7. Run the normal tests and the SonarQube and JaCoCo analysis: `./mvnw test jacoco:report sonar:sonar`. Resolve failures and warnings before proceeding.
+[x]7. Run the normal tests and the SonarQube and JaCoCo analysis: `./mvnw test jacoco:report sonar:sonar`. Resolve failures and warnings before proceeding.
 
 ## End-to-end
 
