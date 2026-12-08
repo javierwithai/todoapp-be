@@ -1,3 +1,5 @@
+Ticket state: NOT_STARTED
+
 # Preserve users and tasks across restarts
 
 ## What it does

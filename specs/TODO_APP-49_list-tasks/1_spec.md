@@ -1,3 +1,5 @@
+Ticket state: FINISHED
+
 # List a user's tasks
 
 ## What it does

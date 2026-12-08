@@ -1,3 +1,5 @@
+Ticket state: FINISHED
+
 # Register a user
 
 ## What it does
