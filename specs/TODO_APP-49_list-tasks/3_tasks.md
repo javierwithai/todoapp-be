@@ -24,6 +24,6 @@ Complete these tasks in order. Finish each layer, including its tests and qualit
 
 ## End-to-end
 
-[]8. Add an end-to-end test: a user creates two tasks and lists them oldest first, listing another user's tasks gets 403, and a user who doesn't exist gets 404. Keep the test independent using the established end-to-end cleanup.
+[x]8. Add an end-to-end test: a user creates two tasks and lists them oldest first, listing another user's tasks gets 403, and a user who doesn't exist gets 404. Keep the test independent using the established end-to-end cleanup.
 
-[]9. Run the complete build, including end-to-end tests: `./mvnw verify`. Confirm the SonarQube quality gate passes, that no TODO that names `TODO_APP-49` is left in the code, and update the documentation if implementation decisions changed.
+[x]9. Run the complete build, including end-to-end tests: `./mvnw verify`. Confirm the SonarQube quality gate passes, that no TODO that names `TODO_APP-49` is left in the code, and update the documentation if implementation decisions changed.
