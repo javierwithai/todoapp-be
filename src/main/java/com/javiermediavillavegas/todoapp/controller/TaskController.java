@@ -1,7 +1,5 @@
 package com.javiermediavillavegas.todoapp.controller;
 
-import com.javiermediavillavegas.todoapp.controller.adapter.CreateTaskAdapter;
-import com.javiermediavillavegas.todoapp.controller.adapter.RetrieveTaskAdapter;
 import com.javiermediavillavegas.todoapp.controller.adapter.TaskAdapter;
 import com.javiermediavillavegas.todoapp.controller.dto.CreateTaskRequest;
 import com.javiermediavillavegas.todoapp.controller.dto.TaskResponse;
@@ -36,23 +34,17 @@ import org.springframework.web.bind.annotation.RestController;
 public class TaskController {
 
     private final CreateTaskRequestValidator validator;
-    private final CreateTaskAdapter createTaskAdapter;
     private final TaskAdapter taskAdapter;
-    private final RetrieveTaskAdapter retrieveTaskAdapter;
     private final CreateTask createTask;
     private final RetrieveTask retrieveTask;
 
     public TaskController(
             CreateTaskRequestValidator validator,
-            CreateTaskAdapter createTaskAdapter,
             TaskAdapter taskAdapter,
-            RetrieveTaskAdapter retrieveTaskAdapter,
             CreateTask createTask,
             RetrieveTask retrieveTask) {
         this.validator = validator;
-        this.createTaskAdapter = createTaskAdapter;
         this.taskAdapter = taskAdapter;
-        this.retrieveTaskAdapter = retrieveTaskAdapter;
         this.createTask = createTask;
         this.retrieveTask = retrieveTask;
     }
@@ -109,7 +101,7 @@ public class TaskController {
             @RequestBody CreateTaskRequest body,
             HttpServletRequest request) {
         validator.validate(body);
-        Task task = createTask.create(createTaskAdapter.toInput(requestingUserId, userId, body));
+        Task task = createTask.create(taskAdapter.toCreateInput(requestingUserId, userId, body));
         // A path without scheme and host, so it stays right behind the gateway. It includes the context path.
         URI location = URI.create(request.getRequestURI() + "/" + task.id());
         return ResponseEntity.created(location).body(taskAdapter.toResponse(task));
@@ -163,6 +155,6 @@ public class TaskController {
             @Parameter(description = "The user performing the request, filled in by the gateway.", example = "7")
             @RequestHeader("Requesting-User-Id") Long requestingUserId) {
         return taskAdapter.toResponse(
-                retrieveTask.retrieve(retrieveTaskAdapter.toInput(requestingUserId, userId, taskId)));
+                retrieveTask.retrieve(taskAdapter.toRetrieveInput(requestingUserId, userId, taskId)));
     }
 }
