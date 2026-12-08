@@ -70,6 +70,8 @@ HOW WE COLLABORATE
   the review cycle. Any choice that had to be made while writing it (e.g. where something goes) and any contradiction
   with the existing text are pointed out instead of being resolved silently.
 * Agreed decisions are recorded in the docs folder.
+* When a message asks the developer to make a choice, the paragraph that explains the context and asks the question
+  starts with ‼️, so that it stands out among the rest of the text.
 
 TICKETS
 * Every piece of work (a feature or technical work) is a ticket, with its own folder in specs/, named exactly like its

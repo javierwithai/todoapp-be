@@ -1,7 +1,5 @@
 package com.javiermediavillavegas.todoapp.controller;
 
-import com.javiermediavillavegas.todoapp.controller.adapter.CreateTaskAdapter;
-import com.javiermediavillavegas.todoapp.controller.adapter.RetrieveTaskAdapter;
 import com.javiermediavillavegas.todoapp.controller.adapter.TaskAdapter;
 import com.javiermediavillavegas.todoapp.controller.validator.CreateTaskRequestValidator;
 import com.javiermediavillavegas.todoapp.domain.exception.OperationNotAllowedException;
@@ -11,6 +9,7 @@ import com.javiermediavillavegas.todoapp.domain.exception.UserNotFoundException;
 import com.javiermediavillavegas.todoapp.domain.model.Task;
 import com.javiermediavillavegas.todoapp.domain.model.TaskState;
 import com.javiermediavillavegas.todoapp.domain.services.inports.CreateTask;
+import com.javiermediavillavegas.todoapp.domain.services.inports.ListTasks;
 import com.javiermediavillavegas.todoapp.domain.services.inports.RetrieveTask;
 import java.io.UnsupportedEncodingException;
 import java.time.Instant;
@@ -36,7 +35,7 @@ import static org.mockito.Mockito.when;
  * run one after another because they share that mock: in parallel, one test's stubbing would answer another's request.
  */
 @WebMvcTest(TaskController.class)
-@Import({CreateTaskRequestValidator.class, CreateTaskAdapter.class, RetrieveTaskAdapter.class, TaskAdapter.class})
+@Import({CreateTaskRequestValidator.class, TaskAdapter.class})
 @Execution(ExecutionMode.SAME_THREAD)
 class TaskControllerRetrieveTest {
 
@@ -51,6 +50,9 @@ class TaskControllerRetrieveTest {
 
     @MockitoBean
     private RetrieveTask retrieveTask;
+
+    @MockitoBean
+    private ListTasks listTasks;
 
     @Test
     void returnsAPendingTaskWithNoCompletionDateAndNoLocation() {

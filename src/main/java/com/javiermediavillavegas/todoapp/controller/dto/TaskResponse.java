@@ -3,7 +3,7 @@ package com.javiermediavillavegas.todoapp.controller.dto;
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.time.Instant;
 
-/** A task, as the endpoints that create and retrieve tasks answer it. */
+/** A task, as the endpoints that create, retrieve and list tasks answer it. */
 public record TaskResponse(
         @Schema(description = "Assigned by the app.", example = "12") Long id,
         @Schema(description = "The user the task belongs to.", example = "7") Long userId,
