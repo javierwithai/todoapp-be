@@ -22,6 +22,7 @@ It answers `200` with the task as it is afterwards, in the body of the task crea
 
 `Task` gets one method per business operation, each returning a new task: `start()` (to `IN_PROGRESS`, with no
 completion date, also when reopening a completed one) and `complete(Instant now)`.
+Starting a task in progress and completing a completed one leave it as it is.
 
 ## Ports and service
 

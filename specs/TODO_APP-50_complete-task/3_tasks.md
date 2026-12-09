@@ -4,7 +4,7 @@ Complete these tasks in order. Finish each layer, including its tests and qualit
 
 ## Domain
 
-[]1. Add `Task.start()` and `Task.complete(Instant now)`. Tests: starting a pending task, reopening a completed one (completion date removed), and completing a pending or in progress one with the given moment.
+[x]1. Add `Task.start()` and `Task.complete(Instant now)`. Tests: starting a pending task, reopening a completed one (completion date removed), and completing a pending or in progress one with the given moment; starting a task in progress and completing a completed one have no effect.
 
 []2. Add the `ChangeTaskState` IN port, `IllegalStateTransitionException`, and `TaskPersistence.lock` and `update`, with placeholders in `TaskRepository` (they throw `UnsupportedOperationException`, with a `// TODO(<date>, Javier) TODO_APP-50: implemented in Repositories` comment and a test that expects the exception), as `WAY_OF_WORKING.md` describes.
 
