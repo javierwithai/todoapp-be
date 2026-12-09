@@ -6,7 +6,7 @@ Keep each task's state mark up to date: `[]` not started, `[IN PROGRESS]` in pro
 
 [x]2. Add the web app (first as a board, then in layout A), with `WebAppTest`.
 
-[]3. Do not serve it in production, with `WebAppInProductionTest`.
+[x]3. Do not serve it in production, with `WebAppInProductionTest`.
 
 [x]4. Add the banner and the README note, and replace every browser popup with forms on the page.
 
