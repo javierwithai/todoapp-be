@@ -8,6 +8,6 @@ There are no Domain, Repositories or Controller tasks: the ticket adds no produc
 
 [x]1. Make `TestcontainersConfiguration.MYSQL_IMAGE` public, with the permission already given in the design. A structural change, committed on its own.
 
-[]2. Add `RestartTest` and pass it the path of the jar from Failsafe in `pom.xml`, as `2_design.md` describes. As an end-to-end test it has no skeleton or failing run: it is written, approved and then run. If it finds a problem in the app, agree the fix before making it.
+[x]2. Add `RestartTest` and pass it the path of the jar from Failsafe in `pom.xml`, as `2_design.md` describes. As an end-to-end test it has no skeleton or failing run: it is written, approved and then run. If it finds a problem in the app, agree the fix before making it.
 
 []3. Run the complete build, including end-to-end tests: `./mvnw verify`. Run the analysis (`./mvnw test jacoco:report sonar:sonar`) and confirm the SonarQube quality gate passes, that no TODO that names `TODO_APP-51` is left in the code, update the documentation if implementation decisions changed, and set the ticket state to `FINISHED`.

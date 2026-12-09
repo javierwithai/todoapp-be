@@ -257,6 +257,10 @@
                     <includes>
                         <include>**/e2e/**/*Test.java</include>
                     </includes>
+                    <!-- RestartTest runs the packaged app as a separate process. -->
+                    <systemPropertyVariables>
+                        <app.jar>${project.build.directory}/${project.build.finalName}.jar</app.jar>
+                    </systemPropertyVariables>
                 </configuration>
             </plugin>
         </plugins>
