@@ -12,20 +12,22 @@ Complete these tasks in order. Finish each layer, including its tests and qualit
 
 ## Repository
 
-[]4. Implement `TaskRepository.lock` and `update`, replacing the placeholders and removing their tests. MySQL tests in a new class: updating saves the state and the completion date (in microseconds), removes the completion date, and leaves the other values and tasks as they were; locking a missing task does nothing; a second transaction cannot lock a locked task until the first one ends.
+[x]4. Implement `TaskRepository.update`, replacing its placeholder and removing its test. MySQL tests in a new class: updating saves the state and the completion date (in microseconds), removes the completion date, and leaves the other values and tasks as they were.
 
-[]5. Run the normal tests and the SonarQube and JaCoCo analysis: `./mvnw test jacoco:report sonar:sonar`. Resolve failures and warnings before proceeding.
+[]5. Implement `TaskRepository.lock`, replacing its placeholder and removing its test. MySQL tests in a new class: a second transaction cannot lock a locked task until the first one ends, and then sees what the first one saved; locking a missing task does nothing.
+
+[]6. Run the normal tests and the SonarQube and JaCoCo analysis: `./mvnw test jacoco:report sonar:sonar`. Resolve failures and warnings before proceeding.
 
 ## Controller
 
-[]6. Add `ProblemCode.ILLEGAL_STATE_TRANSITION` (409) and its handler in the advice.
+[]7. Add `ProblemCode.ILLEGAL_STATE_TRANSITION` (409) and its handler in the advice.
 
-[]7. Add `ChangeTaskStateRequest`, its validator, the input in `TaskAdapter` and the `PATCH` in `TaskController`, documented with all its responses (the setup of `TaskControllerTest`, `TaskControllerRetrieveTest` and `TaskControllerListTest` changes, with the permission already given in the design). New `@WebMvcTest` tests: success, missing header or non-numeric ids, a body that is missing or not JSON, a `state` that is missing, unknown or a number, and each refusal (403, 404, 409).
+[]8. Add `ChangeTaskStateRequest`, its validator, the input in `TaskAdapter` and the `PATCH` in `TaskController`, documented with all its responses (the setup of `TaskControllerTest`, `TaskControllerRetrieveTest` and `TaskControllerListTest` changes, with the permission already given in the design). New `@WebMvcTest` tests: success, missing header or non-numeric ids, a body that is missing or not JSON, a `state` that is missing, unknown or a number, and each refusal (403, 404, 409).
 
-[]8. Run the normal tests and the SonarQube and JaCoCo analysis: `./mvnw test jacoco:report sonar:sonar`. Resolve failures and warnings before proceeding.
+[]9. Run the normal tests and the SonarQube and JaCoCo analysis: `./mvnw test jacoco:report sonar:sonar`. Resolve failures and warnings before proceeding.
 
 ## End-to-end
 
-[]9. Add an end-to-end test: a user creates a task, starts it, completes it and reopens it, with the database checked; going back to `PENDING` gets 409; changing another user's task gets 403. Keep the test independent using the established end-to-end cleanup.
+[]10. Add an end-to-end test: a user creates a task, starts it, completes it and reopens it, with the database checked; going back to `PENDING` gets 409; changing another user's task gets 403. Keep the test independent using the established end-to-end cleanup.
 
-[]10. Run the complete build, including end-to-end tests: `./mvnw verify`. Confirm the SonarQube quality gate passes, that no TODO that names `TODO_APP-50` is left in the code, update the documentation if implementation decisions changed, and set the ticket state to `FINISHED`.
+[]11. Run the complete build, including end-to-end tests: `./mvnw verify`. Confirm the SonarQube quality gate passes, that no TODO that names `TODO_APP-50` is left in the code, update the documentation if implementation decisions changed, and set the ticket state to `FINISHED`.
