@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mockup A: users on the side</title>
+<style>
+  body { margin: 0; font: 15px system-ui, sans-serif; display: grid; grid-template-columns: 220px 1fr; min-height: 100vh; }
+  nav { background: #f1f3f6; padding: 16px; }
+  main { padding: 16px 24px; }
+  button { font: inherit; cursor: pointer; }
+  nav button { display: block; width: 100%; text-align: left; margin-bottom: 4px; }
+  nav button.selected { font-weight: bold; }
+  table { border-collapse: collapse; width: 100%; }
+  td, th { border-bottom: 1px solid #ddd; padding: 8px; text-align: left; }
+</style>
+</head>
+<body>
+<nav><h3>Users</h3><div id="users"></div><button onclick="addUser()">+ New user</button></nav>
+<main><h2 id="title"></h2><button onclick="addTask()">+ New task</button>
+<table><thead><tr><th>Task</th><th>State</th><th></th></tr></thead><tbody id="tasks"></tbody></table></main>
+<script>
+  // Made-up data: nothing is sent anywhere.
+  const users = [{name: 'Ada Lovelace', tasks: [['Buy milk', 'PENDING'], ['Write notes', 'COMPLETED']]},
+                 {name: 'Grace Hopper', tasks: [['Fix the bug', 'IN_PROGRESS']]}];
+  let selected = users[0];
+  const next = {PENDING: 'IN_PROGRESS', IN_PROGRESS: 'COMPLETED', COMPLETED: 'IN_PROGRESS'};
+  const el = (tag, text, click) => Object.assign(document.createElement(tag), {textContent: text, onclick: click});
+  function addUser() { const name = prompt('Name and surname'); if (name) { users.push(selected = {name, tasks: []}); draw(); } }
+  function addTask() { const title = prompt('Title'); if (title) { selected.tasks.push([title, 'PENDING']); draw(); } }
+  function draw() {
+    document.getElementById('users').replaceChildren(...users.map(user => {
+      const button = el('button', user.name, () => { selected = user; draw(); });
+      button.className = user === selected ? 'selected' : '';
+      return button;
+    }));
+    document.getElementById('title').textContent = 'Tasks of ' + selected.name;
+    document.getElementById('tasks').replaceChildren(...selected.tasks.map(task => {
+      const row = el('tr', '');
+      const action = el('td', '');
+      action.append(el('button', 'Move to ' + next[task[1]], () => { task[1] = next[task[1]]; draw(); }));
+      row.append(el('td', task[0]), el('td', task[1]), action);
+      return row;
+    }));
+  }
+  draw();
+</script>
+</body>
+</html>

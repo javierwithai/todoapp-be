@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mockup C: one step at a time</title>
+<style>
+  body { margin: 0 auto; max-width: 480px; font: 16px system-ui, sans-serif; padding: 16px; }
+  button { font: inherit; cursor: pointer; display: block; width: 100%; text-align: left; padding: 12px; margin-bottom: 8px; }
+</style>
+</head>
+<body>
+<h2 id="title"></h2>
+<div id="screen"></div>
+<script>
+  // Made-up data: nothing is sent anywhere. Screens: users -> tasks of a user -> one task.
+  const users = [{name: 'Ada Lovelace', tasks: [['Buy milk', 'PENDING'], ['Write notes', 'COMPLETED']]},
+                 {name: 'Grace Hopper', tasks: [['Fix the bug', 'IN_PROGRESS']]}];
+  const next = {PENDING: 'IN_PROGRESS', IN_PROGRESS: 'COMPLETED', COMPLETED: 'IN_PROGRESS'};
+  const button = (text, click) => Object.assign(document.createElement('button'), {textContent: text, onclick: click});
+  function show(title, ...buttons) {
+    document.getElementById('title').textContent = title;
+    document.getElementById('screen').replaceChildren(...buttons);
+  }
+  function showUsers() {
+    show('Who are you?', ...users.map(user => button(user.name, () => showTasks(user))),
+        button('+ New user', () => { const name = prompt('Name and surname'); if (name) { users.push({name, tasks: []}); showUsers(); } }));
+  }
+  function showTasks(user) {
+    show('Tasks of ' + user.name, ...user.tasks.map(task => button(task[0] + ' (' + task[1] + ')', () => showTask(user, task))),
+        button('+ New task', () => { const title = prompt('Title'); if (title) { user.tasks.push([title, 'PENDING']); showTasks(user); } }),
+        button('< Back', showUsers));
+  }
+  function showTask(user, task) {
+    show(task[0] + ' (' + task[1] + ')', button('Move to ' + next[task[1]], () => { task[1] = next[task[1]]; showTask(user, task); }),
+        button('< Back', () => showTasks(user)));
+  }
+  showUsers();
+</script>
+</body>
+</html>
