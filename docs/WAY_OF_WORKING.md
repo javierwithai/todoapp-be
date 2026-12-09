@@ -72,6 +72,9 @@ HOW WE COLLABORATE
 * Agreed decisions are recorded in the docs folder.
 * When a message asks the developer to make a choice, the paragraph that explains the context and asks the question
   starts with ‼️, so that it stands out among the rest of the text.
+* In messages to the developer, every other paragraph starts with a square, so that what is new stands out:
+  * 🟩 new information: something the developer has not seen or decided yet.
+  * ⬜ no new information: a summary, or something the developer already knows.
 
 TICKETS
 * Every piece of work (a feature or technical work) is a ticket, with its own folder in specs/, named exactly like its
