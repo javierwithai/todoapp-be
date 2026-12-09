@@ -28,6 +28,6 @@ Complete these tasks in order. Finish each layer, including its tests and qualit
 
 ## End-to-end
 
-[]10. Add an end-to-end test: a user creates a task, starts it, completes it and reopens it, with the database checked; going back to `PENDING` gets 409; changing another user's task gets 403. Keep the test independent using the established end-to-end cleanup.
+[x]10. Add an end-to-end test: a user creates a task, starts it, completes it and reopens it, with the database checked; a pending task is completed directly; going back to `PENDING`, from in progress or completed, gets 409; changing another user's task gets 403. Keep the test independent using the established end-to-end cleanup.
 
-[]11. Run the complete build, including end-to-end tests: `./mvnw verify`. Confirm the SonarQube quality gate passes, that no TODO that names `TODO_APP-50` is left in the code, update the documentation if implementation decisions changed, and set the ticket state to `FINISHED`.
+[x]11. Run the complete build, including end-to-end tests: `./mvnw verify`. Confirm the SonarQube quality gate passes, that no TODO that names `TODO_APP-50` is left in the code, update the documentation if implementation decisions changed, and set the ticket state to `FINISHED`.

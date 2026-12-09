@@ -1,4 +1,4 @@
-Ticket state: IN_PROGRESS
+Ticket state: FINISHED
 
 # Change the state of a task
 
