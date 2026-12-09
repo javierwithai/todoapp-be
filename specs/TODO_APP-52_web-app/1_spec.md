@@ -1,4 +1,4 @@
-Ticket state: IN_PROGRESS
+Ticket state: FINISHED
 
 # Create a web app for the project
 

@@ -10,6 +10,6 @@ Keep each task's state mark up to date: `[]` not started, `[IN PROGRESS]` in pro
 
 [x]4. Add the banner and the README note, and replace every browser popup with forms on the page.
 
-[]5. Run `./mvnw verify` and the SonarQube analysis.
+[x]5. Run `./mvnw verify` and the SonarQube analysis.
 
-[]6. The developer reviews the tests and the web app. Then set the ticket state to `FINISHED`.
+[x]6. The developer reviews the tests and the web app. Then set the ticket state to `FINISHED`.
