@@ -3,6 +3,7 @@ package com.javiermediavillavegas.todoapp.repository.task.adapter;
 import com.javiermediavillavegas.todoapp.domain.model.NewTask;
 import com.javiermediavillavegas.todoapp.domain.model.Task;
 import com.javiermediavillavegas.todoapp.repository.task.entity.TaskEntity;
+import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 import org.springframework.stereotype.Component;
 
@@ -22,6 +23,17 @@ public class TaskEntityAdapter {
                 newTask.state(),
                 newTask.creationDate().truncatedTo(ChronoUnit.MICROS),
                 null);
+    }
+
+    /**
+     * Copies what a state change changes, and nothing else. The completion date is truncated to microseconds, like the
+     * creation date.
+     */
+    public void copyStateChange(Task task, TaskEntity entity) {
+        Instant completionDate = task.completionDate() == null
+                ? null
+                : task.completionDate().truncatedTo(ChronoUnit.MICROS);
+        entity.changeState(task.state(), completionDate);
     }
 
     public Task toModel(TaskEntity entity) {

@@ -66,6 +66,12 @@ public class TaskEntity {
         this.completionDate = completionDate;
     }
 
+    /** The only values of a task that change after it is created. */
+    public void changeState(TaskState newState, Instant newCompletionDate) {
+        this.state = newState;
+        this.completionDate = newCompletionDate;
+    }
+
     public Long getId() {
         return id;
     }

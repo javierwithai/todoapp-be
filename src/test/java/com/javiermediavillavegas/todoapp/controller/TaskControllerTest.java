@@ -1,6 +1,7 @@
 package com.javiermediavillavegas.todoapp.controller;
 
 import com.javiermediavillavegas.todoapp.controller.adapter.TaskAdapter;
+import com.javiermediavillavegas.todoapp.controller.validator.ChangeTaskStateRequestValidator;
 import com.javiermediavillavegas.todoapp.controller.validator.CreateTaskRequestValidator;
 import com.javiermediavillavegas.todoapp.domain.exception.InvalidTaskDetailsException;
 import com.javiermediavillavegas.todoapp.domain.exception.InvalidTaskDetailsException.Violation;
@@ -8,6 +9,7 @@ import com.javiermediavillavegas.todoapp.domain.exception.OperationNotAllowedExc
 import com.javiermediavillavegas.todoapp.domain.exception.UserNotFoundException;
 import com.javiermediavillavegas.todoapp.domain.model.Task;
 import com.javiermediavillavegas.todoapp.domain.model.TaskState;
+import com.javiermediavillavegas.todoapp.domain.services.inports.ChangeTaskState;
 import com.javiermediavillavegas.todoapp.domain.services.inports.CreateTask;
 import com.javiermediavillavegas.todoapp.domain.services.inports.ListTasks;
 import com.javiermediavillavegas.todoapp.domain.services.inports.RetrieveTask;
@@ -39,7 +41,7 @@ import static org.mockito.Mockito.when;
  * after another because they share that mock: in parallel, one test's stubbing would answer another's request.
  */
 @WebMvcTest(TaskController.class)
-@Import({CreateTaskRequestValidator.class, TaskAdapter.class})
+@Import({CreateTaskRequestValidator.class, ChangeTaskStateRequestValidator.class, TaskAdapter.class})
 @Execution(ExecutionMode.SAME_THREAD)
 class TaskControllerTest {
 
@@ -55,6 +57,9 @@ class TaskControllerTest {
 
     @MockitoBean
     private CreateTask createTask;
+
+    @MockitoBean
+    private ChangeTaskState changeTaskState;
 
     @MockitoBean
     private RetrieveTask retrieveTask;

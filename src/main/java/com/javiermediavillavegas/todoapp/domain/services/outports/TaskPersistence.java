@@ -5,7 +5,7 @@ import com.javiermediavillavegas.todoapp.domain.model.Task;
 import java.util.List;
 import java.util.Optional;
 
-/** Persists a new task and returns it with its assigned id, and finds tasks by their id or by their user. */
+/** Persists new tasks and their state changes, and finds tasks by their id or by their user. */
 public interface TaskPersistence {
 
     Task save(NewTask newTask);
@@ -15,4 +15,12 @@ public interface TaskPersistence {
 
     /** Finds the tasks of a user, oldest first (by creation date, then by id). Empty if there are none, never null. */
     List<Task> findByUserId(Long userId);
+
+    /**
+     * Keeps others from changing the task until the current transaction ends. Does nothing if there is no such task.
+     */
+    void lock(Long taskId);
+
+    /** Saves the state and the completion date of an existing task, and returns it as saved. */
+    Task update(Task task);
 }
