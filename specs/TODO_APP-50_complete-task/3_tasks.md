@@ -8,7 +8,7 @@ Complete these tasks in order. Finish each layer, including its tests and qualit
 
 [x]2. Add the `ChangeTaskState` IN port, `IllegalStateTransitionException`, and `TaskPersistence.lock` and `update`, with placeholders in `TaskRepository` (they throw `UnsupportedOperationException`, with a `// TODO(<date>, Javier) TODO_APP-50: implemented in Repositories` comment and a test that expects the exception), as `WAY_OF_WORKING.md` describes. Also add `ChangeTaskStateService` (`@Service`, `@Transactional`). Tests: each allowed transition is saved, with the moment of the `Clock` when completing; the current state saves nothing; going back to `PENDING` is illegal; an acting user who is not the same is refused before anything is looked up; the task is locked before it is retrieved; the refusals of `RetrieveTask` are passed on and nothing is saved.
 
-[]3. Run the normal tests and the SonarQube and JaCoCo analysis: `./mvnw test jacoco:report sonar:sonar`. Resolve failures and warnings before proceeding.
+[x]3. Run the normal tests and the SonarQube and JaCoCo analysis: `./mvnw test jacoco:report sonar:sonar`. Resolve failures and warnings before proceeding.
 
 ## Repository
 
