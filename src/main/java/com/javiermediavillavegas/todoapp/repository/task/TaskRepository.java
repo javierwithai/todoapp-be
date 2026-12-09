@@ -38,8 +38,7 @@ public class TaskRepository implements TaskPersistence {
 
     @Override
     public void lock(Long taskId) {
-        // TODO(2026-12-09, Javier) TODO_APP-50: implemented in Repositories
-        throw new UnsupportedOperationException();
+        tasks.findAndLockById(taskId);
     }
 
     @Override
