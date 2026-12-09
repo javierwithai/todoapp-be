@@ -7,8 +7,7 @@ test finds a problem, its fix is agreed before it is made.
 
 ## How the app is restarted
 
-A new end-to-end test, `RestartTest`, runs the packaged jar (the one `./mvnw verify` builds before the end-to-end
-tests) as a separate process, like a deployed app:
+A new end-to-end test, `RestartTest`, runs the packaged jar as a separate process, like a deployed app:
 
 1. Start a MySQL container of its own, which keeps running for the whole test.
 2. Start the jar against it, and wait until it answers.
@@ -22,8 +21,9 @@ migrations on its classpath.
 - The database is new and the app migrates it from empty, so no cleanup is needed. The test does not use
   `@EndToEndTest`, whose app runs inside the test's process, but it also runs one after another with the other
   end-to-end tests.
-- `pom.xml`: Failsafe passes the path of the jar to the tests. So `RestartTest` runs through Maven, not on its own from
-  the IDE.
+- The test takes the newest jar in `target/`. If there is none, or `pom.xml`, `.env` or anything in `src/main` changed
+  after it was built, the test first builds it (`./mvnw package`, skipping the tests). So it also runs on its own from
+  the IDE, never against old code. `./mvnw verify` has just built the jar, so nothing is built twice.
 - It relies on a normal process stop being a clean shutdown, which is true on macOS and Linux, not on Windows.
 
 ## What is checked

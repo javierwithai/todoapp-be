@@ -12,6 +12,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
 import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.parallel.Execution;
 import org.junit.jupiter.api.parallel.ExecutionMode;
@@ -49,9 +50,16 @@ class RestartTest {
             .withUrlParam("connectTimeout", "10000")
             .withUrlParam("socketTimeout", "30000");
 
+    private static Path jar;
+
     private Process app;
 
     private RestClient client;
+
+    @BeforeAll
+    static void buildTheJarIfNeeded() throws IOException, InterruptedException {
+        jar = PackagedJar.upToDate();
+    }
 
     @AfterEach
     void killTheAppIfTheTestLeftItRunning() {
@@ -110,7 +118,6 @@ class RestartTest {
      * accepts connections. Its output goes to restart-test.log, next to the jar.
      */
     private void startApp() throws IOException {
-        Path jar = Path.of(System.getProperty("app.jar"));
         File log = jar.resolveSibling("restart-test.log").toFile();
         int port = freePort();
         app = new ProcessBuilder(
