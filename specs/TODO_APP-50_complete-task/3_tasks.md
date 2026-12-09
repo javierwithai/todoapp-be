@@ -16,7 +16,7 @@ Complete these tasks in order. Finish each layer, including its tests and qualit
 
 [x]5. Implement `TaskRepository.lock`, replacing its placeholder and removing its test. MySQL tests in a new class: a second transaction cannot lock a locked task until the first one ends, and then sees what the first one saved; locking a missing task does nothing.
 
-[]6. Run the normal tests and the SonarQube and JaCoCo analysis: `./mvnw test jacoco:report sonar:sonar`. Resolve failures and warnings before proceeding.
+[x]6. Run the normal tests and the SonarQube and JaCoCo analysis: `./mvnw test jacoco:report sonar:sonar`. Resolve failures and warnings before proceeding.
 
 ## Controller
 
