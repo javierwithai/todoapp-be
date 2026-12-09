@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mockup B: board</title>
+<style>
+  body { margin: 0; font: 15px system-ui, sans-serif; padding: 16px 24px; }
+  header { display: flex; gap: 8px; align-items: center; margin-bottom: 16px; }
+  button, select { font: inherit; cursor: pointer; }
+  #board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  section { background: #f1f3f6; border-radius: 8px; padding: 12px; }
+  article { background: white; border-radius: 6px; padding: 10px; margin-bottom: 8px; }
+</style>
+</head>
+<body>
+<header><b>Todo</b><select id="users" onchange="selected = users[this.selectedIndex]; draw()"></select>
+<button onclick="addUser()">+ New user</button><button onclick="addTask()">+ New task</button></header>
+<div id="board"></div>
+<script>
+  // Made-up data: nothing is sent anywhere.
+  const users = [{name: 'Ada Lovelace', tasks: [['Buy milk', 'PENDING'], ['Write notes', 'COMPLETED']]},
+                 {name: 'Grace Hopper', tasks: [['Fix the bug', 'IN_PROGRESS']]}];
+  let selected = users[0];
+  const columns = {PENDING: ['Pending', [['Start', 'IN_PROGRESS'], ['Complete', 'COMPLETED']]],
+                   IN_PROGRESS: ['In progress', [['Complete', 'COMPLETED']]],
+                   COMPLETED: ['Completed', [['Reopen', 'IN_PROGRESS']]]};
+  const el = (tag, text, click) => Object.assign(document.createElement(tag), {textContent: text, onclick: click});
+  function addUser() { const name = prompt('Name and surname'); if (name) { users.push(selected = {name, tasks: []}); draw(); } }
+  function addTask() { const title = prompt('Title'); if (title) { selected.tasks.push([title, 'PENDING']); draw(); } }
+  function draw() {
+    const picker = document.getElementById('users');
+    picker.replaceChildren(...users.map(user => el('option', user.name)));
+    picker.selectedIndex = users.indexOf(selected);
+    document.getElementById('board').replaceChildren(...Object.entries(columns).map(([state, [label, actions]]) => {
+      const column = el('section', '');
+      column.append(el('h3', label), ...selected.tasks.filter(task => task[1] === state).map(task => {
+        const card = el('article', '');
+        card.append(el('p', task[0]), ...actions.map(([text, to]) => el('button', text, () => { task[1] = to; draw(); })));
+        return card;
+      }));
+      return column;
+    }));
+  }
+  draw();
+</script>
+</body>
+</html>
