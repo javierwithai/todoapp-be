@@ -38,8 +38,12 @@ every place that needs it reads it from there or from Maven's artifactId.
 3. Open:
    * Swagger UI: http://localhost:8080/todo-app/swagger-ui.html
    * OpenAPI spec: http://localhost:8080/todo-app/v3/api-docs
+   * Web app: http://localhost:8080/todo-app/
 
    (`/todo-app` is `PROJECT_CONTEXT_PATH` in `.env`.)
+
+   > **Note:** the web app is just a quick way to use the backend app. It is not intended as a production frontend. It
+   > is not served with the `prod` profile.
 
 Stop the database with `docker compose stop` (keeps the data) or `docker compose down -v` (deletes the data).
 
