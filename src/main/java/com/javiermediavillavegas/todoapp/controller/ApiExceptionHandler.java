@@ -2,6 +2,7 @@ package com.javiermediavillavegas.todoapp.controller;
 
 import com.javiermediavillavegas.todoapp.controller.validator.FieldViolation;
 import com.javiermediavillavegas.todoapp.controller.validator.ValidationException;
+import com.javiermediavillavegas.todoapp.domain.exception.IllegalStateTransitionException;
 import com.javiermediavillavegas.todoapp.domain.exception.InvalidTaskDetailsException;
 import com.javiermediavillavegas.todoapp.domain.exception.InvalidUserDetailsException;
 import com.javiermediavillavegas.todoapp.domain.exception.OperationNotAllowedException;
@@ -95,6 +96,12 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
     ProblemDetail taskNotOwned(TaskNotOwnedException exception) {
         LOG.warn("User {} asked for task {}, which belongs to another user", exception.userId(), exception.taskId());
         return taskNotFoundProblem(exception.taskId());
+    }
+
+    @ExceptionHandler(IllegalStateTransitionException.class)
+    ProblemDetail illegalStateTransition(IllegalStateTransitionException exception) {
+        return problem(ProblemCode.ILLEGAL_STATE_TRANSITION, "Task " + exception.taskId() + " cannot change from "
+                + exception.from() + " to " + exception.to() + ".");
     }
 
     /**

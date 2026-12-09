@@ -20,7 +20,7 @@ Complete these tasks in order. Finish each layer, including its tests and qualit
 
 ## Controller
 
-[]7. Add `ProblemCode.ILLEGAL_STATE_TRANSITION` (409) and its handler in the advice.
+[x]7. Add `ProblemCode.ILLEGAL_STATE_TRANSITION` (409) and its handler in the advice.
 
 []8. Add `ChangeTaskStateRequest`, its validator, the input in `TaskAdapter` and the `PATCH` in `TaskController`, documented with all its responses (the setup of `TaskControllerTest`, `TaskControllerRetrieveTest` and `TaskControllerListTest` changes, with the permission already given in the design). New `@WebMvcTest` tests: success, missing header or non-numeric ids, a body that is missing or not JSON, a `state` that is missing, unknown or a number, and each refusal (403, 404, 409).
 
