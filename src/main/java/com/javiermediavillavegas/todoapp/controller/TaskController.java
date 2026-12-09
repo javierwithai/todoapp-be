@@ -1,10 +1,13 @@
 package com.javiermediavillavegas.todoapp.controller;
 
 import com.javiermediavillavegas.todoapp.controller.adapter.TaskAdapter;
+import com.javiermediavillavegas.todoapp.controller.dto.ChangeTaskStateRequest;
 import com.javiermediavillavegas.todoapp.controller.dto.CreateTaskRequest;
 import com.javiermediavillavegas.todoapp.controller.dto.TaskResponse;
+import com.javiermediavillavegas.todoapp.controller.validator.ChangeTaskStateRequestValidator;
 import com.javiermediavillavegas.todoapp.controller.validator.CreateTaskRequestValidator;
 import com.javiermediavillavegas.todoapp.domain.model.Task;
+import com.javiermediavillavegas.todoapp.domain.services.inports.ChangeTaskState;
 import com.javiermediavillavegas.todoapp.domain.services.inports.CreateTask;
 import com.javiermediavillavegas.todoapp.domain.services.inports.ListTasks;
 import com.javiermediavillavegas.todoapp.domain.services.inports.RetrieveTask;
@@ -23,6 +26,7 @@ import org.springframework.http.MediaType;
 import org.springframework.http.ProblemDetail;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -41,18 +45,24 @@ public class TaskController {
     private final CreateTask createTask;
     private final RetrieveTask retrieveTask;
     private final ListTasks listTasks;
+    private final ChangeTaskStateRequestValidator changeStateValidator;
+    private final ChangeTaskState changeTaskState;
 
     public TaskController(
             CreateTaskRequestValidator validator,
             TaskAdapter taskAdapter,
             CreateTask createTask,
             RetrieveTask retrieveTask,
-            ListTasks listTasks) {
+            ListTasks listTasks,
+            ChangeTaskStateRequestValidator changeStateValidator,
+            ChangeTaskState changeTaskState) {
         this.validator = validator;
         this.taskAdapter = taskAdapter;
         this.createTask = createTask;
         this.retrieveTask = retrieveTask;
         this.listTasks = listTasks;
+        this.changeStateValidator = changeStateValidator;
+        this.changeTaskState = changeTaskState;
     }
 
     @Operation(
@@ -209,5 +219,69 @@ public class TaskController {
         return listTasks.list(taskAdapter.toListInput(requestingUserId, userId)).stream()
                 .map(taskAdapter::toResponse)
                 .toList();
+    }
+
+    @Operation(
+            summary = "Change the state of a task",
+            description = "Changes the state of a task of the user in the path, who must be the user in the "
+                    + "Requesting-User-Id header. A task goes from PENDING to IN_PROGRESS or COMPLETED, from "
+                    + "IN_PROGRESS to COMPLETED, and from COMPLETED back to IN_PROGRESS. Completing it sets its "
+                    + "completion date, and reopening it removes it. Asking for the state it is already in changes "
+                    + "nothing.")
+    @ApiResponse(
+            responseCode = "200",
+            description = "The task as it is afterwards.",
+            content = @Content(
+                    mediaType = MediaType.APPLICATION_JSON_VALUE,
+                    schema = @Schema(implementation = TaskResponse.class)))
+    @ApiResponse(
+            responseCode = "400",
+            description = "Code VALIDATION_FAILED: the Requesting-User-Id header, the user id or the task id are "
+                    + "missing or not numbers, the body cannot be read, or the state is missing or not one of PENDING, "
+                    + "IN_PROGRESS or COMPLETED. \"errors\" lists each problem with its field, code (REQUIRED, INVALID "
+                    + "or MALFORMED) and message.",
+            content = @Content(
+                    mediaType = MediaType.APPLICATION_PROBLEM_JSON_VALUE,
+                    schema = @Schema(implementation = ProblemDetail.class)))
+    @ApiResponse(
+            responseCode = "403",
+            description = "Code OPERATION_NOT_ALLOWED: the requesting user is not the user in the path. It is "
+                    + "answered whether or not the task exists.",
+            content = @Content(
+                    mediaType = MediaType.APPLICATION_PROBLEM_JSON_VALUE,
+                    schema = @Schema(implementation = ProblemDetail.class)))
+    @ApiResponse(
+            responseCode = "404",
+            description = "Code USER_NOT_FOUND: the user does not exist. Or code TASK_NOT_FOUND: the task does not "
+                    + "exist, or it belongs to another user. Both cases get exactly the same response on purpose, "
+                    + "so that nobody can tell whether a task exists for someone else.",
+            content = @Content(
+                    mediaType = MediaType.APPLICATION_PROBLEM_JSON_VALUE,
+                    schema = @Schema(implementation = ProblemDetail.class)))
+    @ApiResponse(
+            responseCode = "409",
+            description = "Code ILLEGAL_STATE_TRANSITION: the task cannot go to that state from its current one, "
+                    + "which only happens when asking to go back to PENDING.",
+            content = @Content(
+                    mediaType = MediaType.APPLICATION_PROBLEM_JSON_VALUE,
+                    schema = @Schema(implementation = ProblemDetail.class)))
+    @ApiResponse(
+            responseCode = "500",
+            description = "Code INTERNAL_ERROR: an unexpected error. \"requestId\" identifies the request.",
+            content = @Content(
+                    mediaType = MediaType.APPLICATION_PROBLEM_JSON_VALUE,
+                    schema = @Schema(implementation = ProblemDetail.class)))
+    @PatchMapping("/{taskId}")
+    public TaskResponse changeState(
+            @Parameter(description = "The user whose task is changed.", example = "7")
+            @PathVariable("userId") Long userId,
+            @Parameter(description = "The task to change.", example = "12")
+            @PathVariable("taskId") Long taskId,
+            @Parameter(description = "The user performing the request, filled in by the gateway.", example = "7")
+            @RequestHeader("Requesting-User-Id") Long requestingUserId,
+            @RequestBody ChangeTaskStateRequest body) {
+        changeStateValidator.validate(body);
+        return taskAdapter.toResponse(changeTaskState.change(
+                taskAdapter.toChangeStateInput(requestingUserId, userId, taskId, body)));
     }
 }

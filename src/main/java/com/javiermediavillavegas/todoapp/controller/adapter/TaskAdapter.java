@@ -1,8 +1,10 @@
 package com.javiermediavillavegas.todoapp.controller.adapter;
 
+import com.javiermediavillavegas.todoapp.controller.dto.ChangeTaskStateRequest;
 import com.javiermediavillavegas.todoapp.controller.dto.CreateTaskRequest;
 import com.javiermediavillavegas.todoapp.controller.dto.TaskResponse;
 import com.javiermediavillavegas.todoapp.domain.model.Task;
+import com.javiermediavillavegas.todoapp.domain.services.inports.ChangeTaskState;
 import com.javiermediavillavegas.todoapp.domain.services.inports.CreateTask;
 import com.javiermediavillavegas.todoapp.domain.services.inports.ListTasks;
 import com.javiermediavillavegas.todoapp.domain.services.inports.RetrieveTask;
@@ -39,6 +41,17 @@ public class TaskAdapter {
      */
     public ListTasks.Input toListInput(Long requestingUserId, Long userId) {
         return new ListTasks.Input(requestingUserId, userId);
+    }
+
+    /**
+     * @param requestingUserId the user performing the request
+     * @param userId           the user whose task is changed
+     * @param taskId           the task to change
+     * @param request          a request already checked by ChangeTaskStateRequestValidator, so nothing is missing
+     */
+    public ChangeTaskState.Input toChangeStateInput(
+            Long requestingUserId, Long userId, Long taskId, ChangeTaskStateRequest request) {
+        return new ChangeTaskState.Input(requestingUserId, userId, taskId, request.state());
     }
 
     public TaskResponse toResponse(Task task) {
