@@ -1,4 +1,4 @@
-Ticket state: NOT_STARTED
+Ticket state: IN_PROGRESS
 
 # Preserve users and tasks across restarts
 

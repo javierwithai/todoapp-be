@@ -25,7 +25,7 @@ import org.testcontainers.utility.DockerImageName;
 @TestConfiguration(proxyBeanMethods = false)
 public class TestcontainersConfiguration {
 
-    static final DockerImageName MYSQL_IMAGE = DockerImageName.parse("mysql:8.4");
+    public static final DockerImageName MYSQL_IMAGE = DockerImageName.parse("mysql:8.4");
 
     /** Test-only migrations (e.g. the smoke table). Never part of the production schema. */
     static final String TEST_MIGRATIONS = "classpath:db/testmigration";

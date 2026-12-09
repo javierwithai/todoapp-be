@@ -6,7 +6,7 @@ There are no Domain, Repositories or Controller tasks: the ticket adds no produc
 
 ## End-to-end
 
-[]1. Make `TestcontainersConfiguration.MYSQL_IMAGE` public, with the permission already given in the design. A structural change, committed on its own.
+[x]1. Make `TestcontainersConfiguration.MYSQL_IMAGE` public, with the permission already given in the design. A structural change, committed on its own.
 
 []2. Add `RestartTest` and pass it the path of the jar from Failsafe in `pom.xml`, as `2_design.md` describes. As an end-to-end test it has no skeleton or failing run: it is written, approved and then run. If it finds a problem in the app, agree the fix before making it.
 
