@@ -8,9 +8,9 @@ Keep each task's state mark up to date: `[]` not started, `[IN PROGRESS]` in pro
 
 [x]3. Add the `./semgrep-rules` script and its `.gitignore` entry, as the design describes: it downloads the pinned commit of the Java and JavaScript rules into `.semgrep-rules/`, and does nothing if they are already there. Check that no rule file can be committed.
 
-[]4. Add Semgrep to `pom.xml` as the design describes. Run it and list what it reports, without fixing anything yet.
+[x]4. Add Semgrep to `pom.xml` as the design describes. Run it and list what it reports, without fixing anything yet.
 
-[]5. Go through the Semgrep findings with the developer, one at a time: fix or exclude.
+[x]5. Go through the Semgrep findings with the developer, one at a time: fix or exclude. Semgrep reported 0 findings: nothing to review, so no `.semgrepignore` exists.
 
 []6. Update `docs/STACK.md` and `README.md`, including how to run each tool alone and the skip switches `-DskipSemgrep` and `-Dspotbugs.skip`.
 

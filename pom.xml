@@ -34,6 +34,10 @@
         <spotbugs-maven-plugin.version>4.10.5.0</spotbugs-maven-plugin.version>
         <findsecbugs.version>1.14.0</findsecbugs.version>
         <fb-contrib.version>7.7.4</fb-contrib.version>
+        <!-- Not managed by Spring Boot. -->
+        <exec-maven-plugin.version>3.8.0</exec-maven-plugin.version>
+        <!-- Semgrep's Docker image, pinned (STACK.md). The rules it scans with are pinned in ./semgrep-rules. -->
+        <semgrep.image>semgrep/semgrep:1.189.0</semgrep.image>
         <!-- SonarQube analysis (README.md, "Code quality"): ./mvnw test jacoco:report sonar:sonar, with SonarQube
              running (./sonar up). The token is never here: it comes from sonar.token in the developer's
              ~/.m2/settings.xml. The report path is explicit so only the normal tests' coverage is read (SonarQube's
@@ -46,6 +50,8 @@
         <sonar.coverage.exclusions>**/Application.java</sonar.coverage.exclusions>
         <!-- ./mvnw verify -DskipUTs runs only the end-to-end tests (README.md). -->
         <skipUTs>false</skipUTs>
+        <!-- ./mvnw verify -DskipSemgrep skips Semgrep (needs Docker and, the first time, network; README.md). -->
+        <skipSemgrep>false</skipSemgrep>
     </properties>
 
     <dependencies>
@@ -277,6 +283,61 @@
                         <goals>
                             <goal>check</goal>
                         </goals>
+                    </execution>
+                </executions>
+            </plugin>
+            <!-- Semgrep (STACK.md): looks for bugs and security problems in src/main (production code and the web app's
+                 files) with Semgrep's public java and javascript rules. A finding fails the build in verify, after
+                 SpotBugs. Two executions, in this order: semgrep-rules downloads the pinned rules into .semgrep-rules/
+                 (git-ignored, never committed: ./semgrep-rules), and semgrep runs the pinned Docker image on them. Only
+                 the rules are downloaded; the code never leaves the machine. Exclusions go in .semgrepignore, each
+                 with a comment saying why. Run alone: ./mvnw exec:exec@semgrep-rules exec:exec@semgrep.
+                 -DskipSemgrep skips both. -->
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>exec-maven-plugin</artifactId>
+                <version>${exec-maven-plugin.version}</version>
+                <executions>
+                    <execution>
+                        <id>semgrep-rules</id>
+                        <phase>verify</phase>
+                        <goals>
+                            <goal>exec</goal>
+                        </goals>
+                        <configuration>
+                            <skip>${skipSemgrep}</skip>
+                            <executable>${project.basedir}/semgrep-rules</executable>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <id>semgrep</id>
+                        <phase>verify</phase>
+                        <goals>
+                            <goal>exec</goal>
+                        </goals>
+                        <configuration>
+                            <skip>${skipSemgrep}</skip>
+                            <executable>docker</executable>
+                            <arguments>
+                                <argument>run</argument>
+                                <argument>--rm</argument>
+                                <argument>--volume</argument>
+                                <argument>${project.basedir}:/src</argument>
+                                <argument>--workdir</argument>
+                                <argument>/src</argument>
+                                <argument>${semgrep.image}</argument>
+                                <argument>semgrep</argument>
+                                <argument>scan</argument>
+                                <argument>--metrics=off</argument>
+                                <argument>--error</argument>
+                                <argument>--no-git-ignore</argument>
+                                <argument>--config</argument>
+                                <argument>.semgrep-rules/java</argument>
+                                <argument>--config</argument>
+                                <argument>.semgrep-rules/javascript</argument>
+                                <argument>src/main</argument>
+                            </arguments>
+                        </configuration>
                     </execution>
                 </executions>
             </plugin>
