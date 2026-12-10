@@ -2,9 +2,9 @@
 
 Keep each task's state mark up to date: `[]` not started, `[IN PROGRESS]` in progress, `[x]` finished. Keep the ticket state in `1_spec.md` up to date too.
 
-[]1. Add SpotBugs to `pom.xml` as the design describes, after checking that it supports Java 25 class files. Run it and list what it reports, without fixing anything yet.
+[x]1. Add SpotBugs to `pom.xml` as the design describes, after checking that it supports Java 25 class files. Run it and list what it reports, without fixing anything yet.
 
-[]2. Go through the SpotBugs findings with the developer, one at a time: fix or exclude. Fixes that change behaviour and fixes that do not are separate commits.
+[x]2. Go through the SpotBugs findings with the developer, one at a time: fix or exclude. Fixes that change behaviour and fixes that do not are separate commits.
 
 []3. Add the `./semgrep-rules` script and its `.gitignore` entry, as the design describes: it downloads the pinned commit of the Java and JavaScript rules into `.semgrep-rules/`, and does nothing if they are already there. Check that no rule file can be committed.
 
