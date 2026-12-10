@@ -12,6 +12,7 @@ import jakarta.persistence.Table;
 import java.time.Instant;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
+import org.jspecify.annotations.Nullable;
 
 /**
  * A row of the tasks table. Mutable and with a no-arg constructor because JPA needs them (CODE_QUALITY.md). The user
@@ -72,7 +73,8 @@ public class TaskEntity {
         this.completionDate = newCompletionDate;
     }
 
-    public Long getId() {
+    /** Null until the database assigns it on the first save. */
+    public @Nullable Long getId() {
         return id;
     }
 

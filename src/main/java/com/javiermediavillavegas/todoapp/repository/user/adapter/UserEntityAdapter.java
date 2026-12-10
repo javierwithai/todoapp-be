@@ -4,6 +4,7 @@ import com.javiermediavillavegas.todoapp.domain.model.NewUser;
 import com.javiermediavillavegas.todoapp.domain.model.User;
 import com.javiermediavillavegas.todoapp.repository.user.entity.UserEntity;
 import java.time.temporal.ChronoUnit;
+import java.util.Objects;
 import org.springframework.stereotype.Component;
 
 /** Maps between the user repository's JPA entity and the domain's user models. */
@@ -19,6 +20,7 @@ public class UserEntityAdapter {
     }
 
     public User toModel(UserEntity entity) {
-        return new User(entity.getId(), entity.getName(), entity.getSurname(), entity.getCreationDate());
+        Long id = Objects.requireNonNull(entity.getId(), "A saved entity has an id");
+        return new User(id, entity.getName(), entity.getSurname(), entity.getCreationDate());
     }
 }

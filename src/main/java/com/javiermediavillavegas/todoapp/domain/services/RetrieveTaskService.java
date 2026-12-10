@@ -45,8 +45,9 @@ public class RetrieveTaskService implements RetrieveTask {
         // user is checked only on a miss, so the common case costs one query. The responses are the same: a missing
         // user is still reported before either task error.
         ensureUserExists.ensureExists(input.userId());
-        throw found
-                .<RuntimeException>map(task -> new TaskNotOwnedException(task.id(), input.userId()))
-                .orElseGet(() -> new TaskNotFoundException(input.taskId()));
+        if (found.isPresent()) {
+            throw new TaskNotOwnedException(found.get().id(), input.userId());
+        }
+        throw new TaskNotFoundException(input.taskId());
     }
 }

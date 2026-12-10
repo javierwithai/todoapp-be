@@ -7,6 +7,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import java.time.Instant;
+import org.jspecify.annotations.Nullable;
 
 /** A row of the users table. Mutable and with a no-arg constructor because JPA needs them (CODE_QUALITY.md). */
 @Entity
@@ -36,7 +37,8 @@ public class UserEntity {
         this.creationDate = creationDate;
     }
 
-    public Long getId() {
+    /** Null until the database assigns it on the first save. */
+    public @Nullable Long getId() {
         return id;
     }
 
