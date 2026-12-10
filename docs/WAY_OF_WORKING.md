@@ -110,11 +110,12 @@ ADDING NEW FUNCTIONALITY (IMPLEMENTATION PHASE)
   * Controller
   * End-to-end tests (see TEST DESIGN in TESTING.md)
 * A layer is finished when its code and its tests are written, the build with the normal tests passes and the SonarQube
-  quality gate passes (./mvnw test jacoco:report sonar:sonar, with SonarQube running; end-to-end tests not included).
-  Only then do we start the next one. A layer can have one or several commits, depending on whether its changes belong
-  semantically to different commits.
-  * The analysis (SonarQube and JaCoCo) is always run before a layer is finished. If SonarQube is not running, the
-    agent starts it (./sonar up) and says so. Stopping it is left to the developer.
+  quality gate passes (./mvnw test jacoco:report sonar:sonar, with SonarQube running; end-to-end tests not included),
+  and SpotBugs and Semgrep report no findings (README.md says how to run them). Only then do we start the next one.
+  A layer can have one or several commits, depending on whether its changes belong semantically to different
+  commits.
+  * The analysis (SonarQube, JaCoCo, SpotBugs and Semgrep) is always run before a layer is finished. If SonarQube is
+    not running, the agent starts it (./sonar up) and says so. Stopping it is left to the developer.
 * When a task has to add a method to an OUT port that already has an implementation, the build cannot compile until
   the implementation has the method. The port method goes in Domain together with a placeholder implementation: it
   throws UnsupportedOperationException, carries a `// TODO(<date>, <author>) <ticket>: implemented in Repositories`
