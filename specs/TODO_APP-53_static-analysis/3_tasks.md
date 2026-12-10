@@ -12,6 +12,6 @@ Keep each task's state mark up to date: `[]` not started, `[IN PROGRESS]` in pro
 
 [x]5. Go through the Semgrep findings with the developer, one at a time: fix or exclude. Semgrep reported 0 findings: nothing to review, so no `.semgrepignore` exists.
 
-[]6. Update `docs/STACK.md` and `README.md`, including how to run each tool alone and the skip switches `-DskipSemgrep` and `-Dspotbugs.skip`.
+[x]6. Update `docs/STACK.md` and `README.md`, including how to run each tool alone and the skip switches `-DskipSemgrep` and `-Dspotbugs.skip`.
 
 []7. Run the complete build, including end-to-end tests: `./mvnw verify`, and the SonarQube analysis. Confirm that it all passes, that no TODO that names `TODO_APP-53` is left in the code, and set the ticket state to `FINISHED`.
