@@ -1,4 +1,4 @@
-Ticket state: IN_PROGRESS
+Ticket state: FINISHED
 
 # Run SpotBugs and Semgrep with Maven
 
