@@ -5,6 +5,7 @@ import com.javiermediavillavegas.todoapp.domain.model.Task;
 import com.javiermediavillavegas.todoapp.repository.task.entity.TaskEntity;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
+import java.util.Objects;
 import org.springframework.stereotype.Component;
 
 /** Maps between the task repository's JPA entity and the domain's task models. */
@@ -37,8 +38,9 @@ public class TaskEntityAdapter {
     }
 
     public Task toModel(TaskEntity entity) {
+        Long id = Objects.requireNonNull(entity.getId(), "A saved entity has an id");
         return new Task(
-                entity.getId(),
+                id,
                 entity.getUserId(),
                 entity.getTitle(),
                 entity.getDescription(),
