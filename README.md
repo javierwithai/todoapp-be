@@ -8,8 +8,9 @@ The technologies are in `docs/STACK.md`, the structure and rules in `docs/ARCHIT
 `docs/TESTING.md`, and how we work in `docs/WAY_OF_WORKING.md`. Each piece of work is a ticket in `specs/`.
 
 ## Starting a new project from this template
-This project doubles as a template. Its identity (id, Maven groupId, context path, API title) lives in `.env`, and
-every place that needs it reads it from there or from Maven's artifactId.
+This project doubles as a template. Its identity (id, Maven groupId, context path, API title) and its way of working
+(how features are merged into main) live in `.env`, and every place that needs them reads them from there or from
+Maven's artifactId.
 1. Copy the project. Optionally remove `.git` and run `git init`, to start with a fresh history.
 2. Edit `.env`. Each variable says what it changes and when it takes effect.
 3. Run `./init-project` once. It applies what cannot be a variable: the Maven groupId and artifactId in `pom.xml`, and

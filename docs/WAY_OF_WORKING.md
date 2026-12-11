@@ -6,6 +6,11 @@ BRANCHES
 * The idea is to keep them short-lived.
 * When we finish a feature, we merge back those branches to main using a merge commit (no squash), so that the commit
   messages, and the reasons in them, are kept.
+  * PROJECT_MERGE_MODE in .env says how:
+    * local: the branch is merged into main locally, and main is pushed.
+    * pull-request: the branch is pushed and a pull request is opened. It is merged on GitHub with "Merge" (a merge
+      commit), never "Squash and merge" or "Rebase and merge".
+    * If it is not provided, ask for it before merging.
 * Branch names must be like
   <keyword>-<number>_<short-description>
   For example: TODO-12_add-due-date
