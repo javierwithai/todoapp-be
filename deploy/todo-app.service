@@ -1,0 +1,12 @@
+[Unit]
+Description=Todo app
+After=mysql.service
+Wants=mysql.service
+[Service]
+EnvironmentFile=%h/apps/etc/todo-app.env
+ExecStart=%h/apps/jdk/bin/java -Xmx512m -jar %h/apps/todo-app/todo-app.jar
+SuccessExitStatus=143
+Restart=on-failure
+RestartSec=5
+[Install]
+WantedBy=default.target

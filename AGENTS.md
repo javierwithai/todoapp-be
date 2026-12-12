@@ -4,6 +4,8 @@ Backend service for a todo app (Java, Spring Boot, MySQL).
 
 The docs in `docs/` are the single source of truth. This file only tells you
 what to read and when. Do not duplicate their content here.
+`docs/` holds what carries over to any project made from this template;
+`project-docs/` holds what belongs only to this one.
 
 ## Before doing anything
 1. Read `docs/WAY_OF_WORKING.md` and follow it. In particular:
@@ -28,6 +30,7 @@ what to read and when. Do not duplicate their content here.
   - `docs/TESTING.md`: how tests are written. Read it before writing any code
     or tests.
 - How to build, run and test the project: `README.md`.
+- Before deploying or changing the server: `project-docs/DEPLOYMENT.md`.
 
 ## About template_init_spec/
 - `template_init_spec/init_plan.md` is the record of how this project's template

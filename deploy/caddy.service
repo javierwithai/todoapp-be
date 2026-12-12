@@ -1,0 +1,7 @@
+[Unit]
+Description=Caddy (user)
+[Service]
+ExecStart=%h/apps/caddy/bin/caddy run --config %h/apps/etc/Caddyfile --adapter caddyfile
+Restart=on-failure
+[Install]
+WantedBy=default.target
