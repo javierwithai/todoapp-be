@@ -11,7 +11,8 @@ services:
       MYSQL_PASSWORD: app
       MYSQL_ROOT_PASSWORD: root
     ports:
-      - "3306:3306"
+      # Only on localhost: the credentials above are weak, so nothing outside this machine may reach the database.
+      - "127.0.0.1:3306:3306"
     volumes:
       # Named volume so the data survives stopping or recreating the container.
       - mysql-data:/var/lib/mysql
