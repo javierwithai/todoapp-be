@@ -104,6 +104,9 @@ finding fails the build. Run them at the end of every layer, together with Sonar
   allow redistributing them). The script pins one commit of `semgrep/semgrep-rules`; to use newer rules, change that
   commit and run the script. Semgrep exclusions go in `.semgrepignore`, each with the reason.
 
+## Deployment
+How the demo server is set up and how to deploy a new version: `project-docs/DEPLOYMENT.md`.
+
 ## Profiles
 * `local` (default): the developer's machine, with the MySQL from `compose.yaml` (database, user and password: `app`).
 * `prod`: API docs and Swagger UI are disabled. The datasource must be provided by the environment.

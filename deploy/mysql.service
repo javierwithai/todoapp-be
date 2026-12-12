@@ -1,0 +1,8 @@
+[Unit]
+Description=MySQL (user)
+[Service]
+Environment=LD_LIBRARY_PATH=%h/apps/lib
+ExecStart=%h/apps/mysql/bin/mysqld --defaults-file=%h/apps/etc/my.cnf
+Restart=on-failure
+[Install]
+WantedBy=default.target

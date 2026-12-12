@@ -1,0 +1,36 @@
+{
+	admin off
+	auto_https off
+	order rate_limit before redir
+}
+:8080 {
+	# Per client IP. A request over either limit gets 429 with a Retry-After header.
+	rate_limit {
+		zone per_minute {
+			key {remote_host}
+			events 100
+			window 1m
+		}
+		# Not the files of the web app and Swagger UI: one page load asks for more than 5 of them at once.
+		zone per_second {
+			match {
+				not path / /todo-app /todo-app/ /todo-app/index.html /todo-app/app.css /todo-app/js/* /todo-app/swagger-ui/*
+			}
+			key {remote_host}
+			events 5
+			window 1s
+		}
+	}
+	redir /todo-app /todo-app/
+	handle /todo-app/* {
+		reverse_proxy 127.0.0.1:8081
+	}
+	# The list of apps: add a link to /home/claude/apps/portal/index.html for each new one.
+	handle / {
+		root * /home/claude/apps/portal
+		file_server
+	}
+	handle {
+		respond 404
+	}
+}
