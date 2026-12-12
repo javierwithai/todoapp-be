@@ -18,7 +18,8 @@ services:
       SONAR_JDBC_USERNAME: sonar
       SONAR_JDBC_PASSWORD: sonar
     ports:
-      - "9000:9000"
+      # Only on localhost: nothing outside this machine needs to reach SonarQube.
+      - "127.0.0.1:9000:9000"
     volumes:
       - sonarqube-data:/opt/sonarqube/data
       - sonarqube-extensions:/opt/sonarqube/extensions
