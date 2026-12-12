@@ -18,7 +18,8 @@ button.primary { background: var(--accent); color: var(--on-accent); border: 1px
 .banner { margin: 0; padding: 0.5rem 0.75rem; background: var(--panel); text-align: center; }
 
 .layout { display: grid; grid-template-columns: 16rem minmax(0, 1fr); min-height: calc(100vh - 3rem); }
-@media (max-width: 40rem) { .layout { grid-template-columns: 1fr; } }
+/* The rows share the leftover height only side by side: stacked, the users panel stays as tall as its content. */
+@media (max-width: 40rem) { .layout { grid-template-columns: 1fr; grid-template-rows: max-content 1fr; } }
 
 nav { background: var(--panel); padding: 1rem; }
 nav h1 { margin-bottom: 1rem; }
@@ -27,7 +28,7 @@ nav h2 { margin-bottom: 0.5rem; }
 #users button[aria-current=true] { font-weight: 700; border-color: var(--accent); }
 #new-user { margin-top: 0.5rem; }
 
-main { padding: 1rem 1.5rem; min-width: 0; }
+main { padding: 1rem 1.5rem; min-width: 0; container-type: inline-size; }
 main header { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-bottom: 1rem; }
 .spacer { flex: 1; }
 
@@ -53,3 +54,22 @@ dd { margin: 0; }
 th:nth-child(2) { width: 8rem; }
 th:nth-child(3) { width: 18rem; }
 td.state { white-space: nowrap; overflow-wrap: normal; }
+
+/* Too narrow for the columns (a phone, or a small window beside the users): each task is stacked, title, state, then
+   buttons. Measured on the space the table has, not on the screen. */
+@container (max-width: 40rem) {
+  table, tbody, tr, td { display: block; }
+  thead { display: none; }
+  tr { border-bottom: 1px solid var(--line); padding: 0.5rem 0; }
+  td { border: 0; padding: 0.15rem 0; }
+  td.state { opacity: 0.75; }
+  td.actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.35rem; }
+  td.actions button { margin: 0; }
+  .details td { padding: 0.5rem; }
+}
+
+/* Touch screens: targets big enough for a finger, and 16px fields so that iOS does not zoom in when one gets focus. */
+@media (pointer: coarse) {
+  button { min-height: 2.5rem; }
+  input, textarea { font-size: 16px; }
+}
