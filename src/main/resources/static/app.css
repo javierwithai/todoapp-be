@@ -1,75 +1,230 @@
 :root {
-  color-scheme: light dark;
-  --panel: light-dark(#eef0f4, #22252b);
-  --line: light-dark(#d5d9e0, #3a3f48);
-  --accent: light-dark(#2457d6, #7ea2ff);
-  --on-accent: light-dark(#ffffff, #10131a);
-  --problem: light-dark(#a4161a, #ff8f8f);
+  color-scheme: light;
+  --canvas: #f5f4ef;
+  --surface: #fffefa;
+  --surface-soft: #eeeee7;
+  --ink: #26332e;
+  --muted: #6d7871;
+  --line: #dedfd6;
+  --accent: #315c4b;
+  --accent-hover: #254a3b;
+  --accent-soft: #e2ece5;
+  --problem: #a03d37;
+  --focus: #a56b31;
+  --shadow: 0 12px 32px rgb(34 47 39 / 6%);
 }
 
-body { margin: 0; font: 15px/1.4 system-ui, sans-serif; }
-h1, h2 { margin: 0; font-size: 1.1rem; }
+* { box-sizing: border-box; }
 [hidden] { display: none !important; }
 
-button, input, textarea { font: inherit; }
-button { padding: 0.3rem 0.7rem; cursor: pointer; }
-button.primary { background: var(--accent); color: var(--on-accent); border: 1px solid var(--accent); border-radius: 4px; }
-
-.banner { margin: 0; padding: 0.5rem 0.75rem; background: var(--panel); text-align: center; }
-
-.layout { display: grid; grid-template-columns: 16rem minmax(0, 1fr); min-height: calc(100vh - 3rem); }
-/* The rows share the leftover height only side by side: stacked, the users panel stays as tall as its content. */
-@media (max-width: 40rem) { .layout { grid-template-columns: 1fr; grid-template-rows: max-content 1fr; } }
-
-nav { background: var(--panel); padding: 1rem; }
-nav h1 { margin-bottom: 1rem; }
-nav h2 { margin-bottom: 0.5rem; }
-#users button { display: block; width: 100%; margin-bottom: 0.25rem; text-align: left; overflow-wrap: anywhere; }
-#users button[aria-current=true] { font-weight: 700; border-color: var(--accent); }
-#new-user { margin-top: 0.5rem; }
-
-main { padding: 1rem 1.5rem; min-width: 0; container-type: inline-size; }
-main header { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-bottom: 1rem; }
-.spacer { flex: 1; }
-
-form { margin: 0.75rem 0 1rem; }
-form label { display: block; margin-top: 0.75rem; }
-form input, form textarea { box-sizing: border-box; width: 100%; }
-form .buttons { display: flex; justify-content: flex-end; gap: 0.5rem; margin-top: 0.75rem; }
-#task-form { background: var(--panel); border-radius: 8px; padding: 0.75rem; }
-
-#message, .problem { color: var(--problem); white-space: pre-line; }
-
-/* Fixed widths: the buttons of a row change with its state, and the columns must not move when they do. */
-table { border-collapse: collapse; width: 100%; table-layout: fixed; }
-th, td { border-bottom: 1px solid var(--line); padding: 0.5rem; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
-td.actions { white-space: nowrap; text-align: right; }
-td.actions button { margin-left: 0.25rem; }
-.text { white-space: pre-wrap; margin: 0.25rem 0 0; }
-.preview { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.details td { background: var(--panel); }
-dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 0.25rem 1rem; }
-dt { font-weight: 600; }
-dd { margin: 0; }
-th:nth-child(2) { width: 8rem; }
-th:nth-child(3) { width: 18rem; }
-td.state { white-space: nowrap; overflow-wrap: normal; }
-
-/* Too narrow for the columns (a phone, or a small window beside the users): each task is stacked, title, state, then
-   buttons. Measured on the space the table has, not on the screen. */
-@container (max-width: 40rem) {
-  table, tbody, tr, td { display: block; }
-  thead { display: none; }
-  tr { border-bottom: 1px solid var(--line); padding: 0.5rem 0; }
-  td { border: 0; padding: 0.15rem 0; }
-  td.state { opacity: 0.75; }
-  td.actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.35rem; }
-  td.actions button { margin: 0; }
-  .details td { padding: 0.5rem; }
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  font: 15px/1.55 ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
-/* Touch screens: targets big enough for a finger, and 16px fields so that iOS does not zoom in when one gets focus. */
+h1, h2, p { margin-top: 0; }
+h1, h2 { color: #23332c; letter-spacing: -0.035em; }
+h1 { margin-bottom: 2rem; font-family: Georgia, "Times New Roman", serif; font-size: 1.8rem; font-weight: 500; }
+h2 { margin-bottom: 0.75rem; font-size: 1rem; font-weight: 650; }
+
+button, input, textarea { font: inherit; }
+button {
+  min-height: 2.45rem;
+  padding: 0.48rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 0.65rem;
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, transform 140ms ease;
+}
+button:hover:not(:disabled) { border-color: #b7c5ba; background: #f4f6f1; }
+button:active:not(:disabled) { transform: translateY(1px); }
+button:disabled { cursor: wait; opacity: 0.58; }
+button.primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fffefa;
+  font-weight: 600;
+}
+button.primary:hover:not(:disabled) { border-color: var(--accent-hover); background: var(--accent-hover); }
+button:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--focus), transparent 68%);
+  outline-offset: 2px;
+  border-color: var(--focus);
+}
+
+.banner {
+  margin: 0;
+  padding: 0.55rem 1rem;
+  background: #e9e9df;
+  color: #59645d;
+  text-align: center;
+  font-size: 0.82rem;
+  letter-spacing: 0.015em;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 17rem minmax(0, 1fr);
+  gap: 1.25rem;
+  width: min(100% - 2.5rem, 1440px);
+  min-height: calc(100vh - 2.5rem);
+  margin: 1.25rem auto;
+}
+
+nav, #tasks-panel {
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+nav { padding: 1.5rem 1.15rem; }
+nav h2 {
+  margin-bottom: 0.85rem;
+  color: var(--muted);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+#users button {
+  display: block;
+  width: 100%;
+  margin-bottom: 0.35rem;
+  border-color: transparent;
+  background: transparent;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+#users button:hover { background: var(--surface-soft); }
+#users button[aria-current=true] {
+  border-color: #d7e3d9;
+  background: var(--accent-soft);
+  color: #244b39;
+  font-weight: 650;
+}
+#no-users { margin: 0.5rem 0 1rem; color: var(--muted); font-size: 0.9rem; }
+#new-user { width: 100%; margin-top: 0.7rem; }
+#user-form button.primary { white-space: nowrap; }
+
+main { min-width: 0; padding: 0.25rem 0; container-type: inline-size; }
+#tasks-panel { min-height: 15rem; padding: 1.5rem; }
+#tasks-panel:not([hidden]) { animation: panel-arrive 240ms ease-out both; }
+@keyframes panel-arrive {
+  from { opacity: 0; transform: translateY(0.45rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+main header { display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem; margin-bottom: 1.2rem; }
+main header h2 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: 1.5rem; font-weight: 500; }
+.spacer { flex: 1; }
+#refresh { color: var(--muted); }
+#forget-user { color: var(--muted); }
+#forget-confirm { color: var(--muted); font-size: 0.88rem; }
+#forget-confirm button { margin-left: 0.25rem; }
+
+form {
+  margin: 0.8rem 0 1.25rem;
+  padding: 1.1rem 1.2rem;
+  border: 1px solid var(--line);
+  border-radius: 0.8rem;
+  background: #f8f8f3;
+}
+form label { display: block; margin-top: 0.7rem; color: #46534b; font-size: 0.9rem; font-weight: 600; }
+form input, form textarea {
+  display: block;
+  width: 100%;
+  margin-top: 0.35rem;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid #d5d9d0;
+  border-radius: 0.55rem;
+  background: var(--surface);
+  color: var(--ink);
+  resize: vertical;
+}
+form .buttons { display: flex; justify-content: flex-end; gap: 0.5rem; margin-top: 1rem; }
+.problem, #message { color: var(--problem); white-space: pre-line; }
+.problem { margin: 0.8rem 0 0; }
+#message {
+  margin: 0 0 1rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid #e6c6bf;
+  border-radius: 0.65rem;
+  background: #fff4f0;
+}
+
+table { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; }
+th, td {
+  padding: 0.85rem 0.75rem;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+th {
+  color: var(--muted);
+  font-size: 0.7rem;
+  font-weight: 650;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+tbody tr:not(.details) { background: transparent; }
+tbody tr:not(.details):hover { background: #fafaf6; }
+td strong { font-weight: 650; }
+td.actions { width: 18rem; text-align: right; white-space: nowrap; }
+td.actions button { margin-left: 0.3rem; }
+td.actions button:last-child { min-width: 7.4rem; color: var(--accent); white-space: nowrap; }
+.text { margin: 0.3rem 0 0; white-space: pre-wrap; }
+.preview { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; color: var(--muted); font-size: 0.9rem; }
+td.state { width: 8rem; color: var(--muted); font-size: 0.96rem; white-space: nowrap; overflow-wrap: normal; }
+td.state::before {
+  display: inline-block;
+  width: 0.68rem;
+  height: 0.68rem;
+  margin: 0 0.5rem 0.04rem 0;
+  border-radius: 50%;
+  background: #bd884c;
+  content: "";
+}
+td.state.in_progress::before { background: #3976a8; }
+td.state.completed::before { background: #64856a; }
+td.state.completed { color: #52705a; }
+.details td { border-bottom-color: var(--line); background: #f5f6f0; }
+dl { display: grid; grid-template-columns: max-content 1fr; gap: 0.35rem 1rem; margin: 0; }
+dt { color: var(--muted); font-size: 0.82rem; font-weight: 600; }
+dd { margin: 0; }
+
+@container (max-width: 40rem) {
+  #tasks-panel { padding: 1rem; }
+  table, tbody, tr, td { display: block; }
+  thead { display: none; }
+  tr:not(.details) { padding: 0.8rem 0; border-bottom: 1px solid var(--line); }
+  td { padding: 0.18rem 0; border: 0; }
+  td.state { width: auto; margin-top: 0.35rem; }
+  td.actions { display: flex; width: auto; flex-wrap: wrap; justify-content: flex-start; gap: 0.45rem; margin-top: 0.6rem; white-space: normal; }
+  td.actions button { margin: 0; }
+  .details td { padding: 0.8rem; border-radius: 0.55rem; }
+}
+
+@media (max-width: 48rem) {
+  .layout { grid-template-columns: 1fr; grid-template-rows: max-content 1fr; width: min(100% - 1.25rem, 42rem); gap: 0.75rem; margin: 0.75rem auto; }
+  nav { padding: 1.1rem; }
+  nav h1 { margin-bottom: 1rem; }
+  #users { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+  #users button { width: auto; margin: 0; }
+  #new-user { width: auto; }
+  main header { align-items: stretch; }
+  main header h2 { flex-basis: 100%; margin-bottom: 0.25rem; }
+  main header .spacer { display: none; }
+  main header #new-task { margin-left: auto; }
+}
+
 @media (pointer: coarse) {
-  button { min-height: 2.5rem; }
+  button { min-height: 2.75rem; }
   input, textarea { font-size: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
