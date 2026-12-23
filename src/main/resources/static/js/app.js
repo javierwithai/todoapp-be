@@ -109,7 +109,7 @@ function rowsOf(task) {
   summary.dataset.taskId = task.id;
   const title = element('td');
   title.append(element('strong', task.title), element('p', task.description, 'text preview'));
-  summary.append(title, element('td', STATE_NAMES[task.state], 'state'), actions);
+  summary.append(title, element('td', STATE_NAMES[task.state], `state ${task.state.toLowerCase()}`), actions);
   return [summary, details];
 }
 
